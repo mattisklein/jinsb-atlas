@@ -504,6 +504,7 @@
     "com.kzlooo.homenowplaying",
     "com.langshiyunyi.fluidity",
     "com.lebang.douyinclean",
+    "com.leguan.jinsb.edgemusic",
     "com.leguan.jinsb.edgequickpanel",
     "com.leguan.jinsb.notifshield",
     "com.leslie.duobarjs",
@@ -954,5 +955,13 @@
     "https://yedhu-afk.github.io/noads-for-reddit/repo.json",
     "https://yyyywaiwai.github.io/jinsb-repo/repo.json"
   ],
-  "events": []
+  "events": [
+    {
+      "at": "2027-01-01T17:53:47+00:00",
+      "packages": {
+        "com.leguan.jinsb.edgemusic": "侧边栏音乐播放器 · EdgeMusic"
+      },
+      "sources": []
+    }
+  ]
 }
