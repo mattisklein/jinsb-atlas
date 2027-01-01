@@ -971,5 +971,12 @@
       },
       "sources": []
     }
-  ]
+  ],
+  "retired": {
+    "com.vityaig1.welcomelabel": {
+      "origin": "https://vityaig1.github.io/VityaRepo/repo/repo.json",
+      "version": "1.0",
+      "sha256": "a060e7753706e7ee07f5bf19c9d0f7f4841b122081310641f751b7c3cc6c7b30"
+    }
+  }
 }

@@ -1,1 +1,20 @@
-{}
+{
+  "com.leguan.jinsb.clipbubble": {
+    "origin": "https://raw.githubusercontent.com/Ryderwe/leguan-jinsb-repo/main/public/repo.json",
+    "name": "悬浮剪贴板历史 · ClipBubble",
+    "section": "08 效率与手势",
+    "summary": "轻量侧边悬浮剪贴板抽屉！自动记录最近复制的 20 条文本（低开销 changeCount 轮询），点击任意条目即可一键重新复制回剪贴板，支持清空与持久化。"
+  },
+  "com.leguan.jinsb.islandlyrics": {
+    "origin": "https://raw.githubusercontent.com/Ryderwe/leguan-jinsb-repo/main/public/repo.json",
+    "name": "灵动岛滚动歌词条 · IslandLyrics",
+    "section": "08 效率与手势",
+    "summary": "顶部黑色药丸灵动岛歌词条！复用 QQ 音乐 / 网易云 / 酷狗三平台歌词源，平时静静显示当前同步歌词，点击药丸展开上一首 / 播放暂停 / 下一首控制条。"
+  },
+  "com.leguan.jinsb.touchripple": {
+    "origin": "https://raw.githubusercontent.com/Ryderwe/leguan-jinsb-repo/main/public/repo.json",
+    "name": "全局触控涟漪 · TouchRipple",
+    "section": "08 效率与手势",
+    "summary": "轻量酷炫的全局点击涟漪光环特效！使用被动点击监听 + 复用光环池（不拦截任何滑动与点击、零滚动开销），支持 5 种配色、尺寸、时长与透明度自定义。"
+  }
+}
