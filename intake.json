@@ -1,4 +1,8 @@
 {
-  "sources": [],
-  "de": {}
+  "sources": [
+    "https://jqjunqi.github.io/jinsb-source/repo.json"
+  ],
+  "de": {
+    "com.jq.wechatstep": "Erweitert WeChat um Schrittzählerfunktionen sowie das Weiterleiten von Moments-Beiträgen und Sprachnachrichten."
+  }
 }
