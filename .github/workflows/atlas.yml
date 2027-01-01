@@ -1,0 +1,41 @@
+name: Atlas
+on:
+  schedule:
+    - cron: '2-59/5 * * * *'
+    - cron: '19 */6 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['intake.json', 'de.json', 'sources.txt', 'sync.py', 'discover.py', '.github/workflows/atlas.yml']
+permissions:
+  contents: write
+concurrency:
+  group: atlas-index
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Test index builder
+        run: python3 -m unittest -v
+      - name: Refresh approved packages
+        env:
+          FAST: ${{ github.event.schedule == '2-59/5 * * * *' }}
+          SEARCH: ${{ github.event.schedule == '19 */6 * * *' }}
+        run: |
+          if [ "$FAST" = true ]; then python3 sync.py
+          elif [ "$SEARCH" = true ]; then python3 sync.py --full --discover
+          else python3 sync.py --full
+          fi
+      - name: Update public index on changes
+        run: |
+          git add -- repo.json history.json pending.json sources.txt
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Atlas aktualisieren'
+          git push origin HEAD:main

@@ -1,0 +1,80 @@
+import hashlib
+import json
+from pathlib import Path
+import unittest
+from unittest.mock import patch
+import sync
+
+A='https://a.github.io/repo.json'
+B='https://b.github.io/repo.json'
+P={'id':'org.test.clock','name':'Clock','version':'1.1','file':'clock.json','only':'bar','app':'org.test.app'}
+D={P['id']:'Zeigt die Uhr an.'}
+BODY=json.dumps(dict(P,script='throw Error("never execute")')).encode()
+
+class Tests(unittest.TestCase):
+    def test_external_targets(self):
+        for v in ('http://a.github.io/foo','https://127.0.0.1/x','file:///etc/hosts','https://evilgithub.io/foo',
+                  'https://a.github.io@evil.com/foo','https://a.github.io/%2e%2e/foo','https://[::1]/a','https://a.github.io/foo?a=1',
+                  'https://raw.githubusercontent.com/mattisklein/jinsb-atlas/main/repo.json'):
+            self.assertFalse(sync.address(v))
+        self.assertEqual(sync.resolve(A,'packages/a.json'),'https://a.github.io/packages/a.json')
+        self.assertEqual(sync.resolve(A,'//evil.com/1'),'')
+    def test_verified_entry(self):
+        with patch.object(sync,'download',return_value=BODY):
+            result=sync.entry(A,P,None)
+            self.assertEqual(result['app'],P['app'])
+            self.assertEqual(result['only'],'bar')
+            self.assertEqual(result['sha256'],hashlib.sha256(BODY).hexdigest())
+            self.assertNotIn('script',result)
+            self.assertFalse(sync.entry(A,dict(P,id='other'),None))
+            self.assertFalse(sync.entry(A,dict(P,version='1.2'),None))
+            self.assertFalse(sync.entry(A,dict(P,sha256='b'*64),None))
+            self.assertFalse(sync.entry(A,dict(P,app='changed'),None))
+            self.assertFalse(sync.entry(A,dict(P,id='io.github.mattisklein.dawn'),None))
+    def test_update_failure_and_pin(self):
+        with patch.object(sync,'download',return_value=BODY):
+            row=sync.entry(A,P,None)
+            prior=dict(row,version='1.0')
+            self.assertFalse(sync.entry(B,P,prior))
+            self.assertEqual(sync.entry(A,P,prior),row)
+            self.assertEqual(sync.entry(A,dict(P,version='0.8'),prior),prior)
+            with patch.object(sync,'manifest',side_effect=lambda u:[dict(P,version='99')] if u==B else None):
+                kept,_,_=sync.build([B,A],D,[row],True)
+                self.assertEqual(kept[0]['origin'],A)
+                self.assertEqual(kept[0]['version'],'1.1')
+    def test_pending_translation(self):
+        with patch.object(sync,'manifest',return_value=[P]),patch.object(sync,'download',return_value=BODY):
+            rows,q,_=sync.build([A],{},[],True)
+            self.assertEqual(rows,[])
+            self.assertIn(P['id'],q)
+            rows,q,_=sync.build([A],D,[],True)
+            self.assertEqual(rows[0]['description'],D[P['id']])
+            self.assertFalse(q)
+    def test_history(self):
+        x=dict(P,origin=A)
+        log=sync.additions(None,[x],'init')
+        sync.additions(log,[dict(x,version='3')],'update')
+        self.assertFalse(log['events'])
+        sync.additions(log,[x,dict(x,id='second',origin=B)],'new')
+        self.assertEqual(log['events'],[{'at':'new','packages':{'second':'Clock'},'sources':[B]}])
+    def test_public_index(self):
+        data=sync.load('repo.json',{})
+        ids=set()
+        for p in data['packages']:
+            self.assertTrue(sync.ID.fullmatch(p['id']))
+            self.assertNotIn(p['id'],ids)
+            ids.add(p['id'])
+            self.assertTrue(sync.address(p['origin']) and sync.address(p['file']))
+            self.assertTrue(sync.HEX.fullmatch(p['sha256']))
+            self.assertNotIn('script',p)
+            self.assertTrue(p['description'] and p['description']!='SKIP')
+            if not sync.address(p['icon']):
+                self.assertTrue(p['icon'].startswith('icons/') and sync.image(Path(p['icon']).read_bytes()))
+        self.assertTrue(sync.image(Path(data['icon']).read_bytes()))
+        self.assertTrue(all(i.endswith(('seconds.bar','orbitdock')) for i in ids if i.startswith('io.github.mattisklein.')))
+    def test_duplicates(self):
+        rows=[dict(P,name='AppData',id='org.'+a+'.appdata',author=a) for a in ('John','Jane','Alex')]
+        sync.describe(rows,{r['id']:'Zeigt App-Details.' for r in rows})
+        self.assertIn('2 ähnliche Varianten',rows[0]['description'])
+        self.assertIn('Jane',rows[0]['description'])
+        self.assertGreater(sync.ver('1.10'),sync.ver('1.9'))

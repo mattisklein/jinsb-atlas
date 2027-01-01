@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#f3f5fa">
+<title>JinSB · Release Check</title>
+<style>
+:root{color-scheme:light;--text:#152445;--muted:#546484;--paper:#fff;--line:#dbe1ef;--accent:#1853be;--soft:#eaf1ff;--green:#006954;--warm:#8d4600;--ring:#1473f0}
+*{box-sizing:border-box}
+body{margin:0;padding:0 20px max(36px,env(safe-area-inset-bottom));background:#f3f5fa;color:var(--text);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
+main,body>header,body>footer{max-width:826px;margin:auto}
+body>header,.row,.wordmark,.link,button,.state,.source,.track{display:flex;align-items:center}
+body>header,.row{justify-content:space-between;gap:14px}
+body>header{padding:42px 0 25px}
+.wordmark{gap:12px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(23px,3vw,30px);letter-spacing:-.05em;line-height:1.13}
+.brand{font-size:12px;color:var(--accent);font-weight:750;letter-spacing:.13em}
+.mark{width:53px;height:53px;flex-shrink:0}
+svg{display:block;flex-shrink:0}
+button,a,input,summary{font:inherit;touch-action:manipulation}
+button,a,summary{cursor:pointer;-webkit-tap-highlight-color:transparent}
+button,a{color:var(--accent);font-weight:650;font-size:14px;text-decoration:none}
+button{color:var(--text);background:var(--paper);border:1px solid var(--line);border-radius:12px;gap:8px;min-height:44px;padding:0 14px}
+button:disabled{opacity:.64;cursor:progress}
+:focus-visible{outline:3px solid var(--ring);outline-offset:3px}
+[hidden]{display:none!important}
+small,.stamp{font-size:13px;color:var(--muted)}
+.hero{border-radius:25px;padding:29px 32px 26px;background:linear-gradient(112deg,#0d2347 0%,#153570 70%,#1f4999 100%);color:white;position:relative;isolation:isolate;overflow:hidden}
+.art{position:absolute;right:-13px;top:-30px;opacity:.65;height:236px;width:210px;z-index:-1}
+.track{gap:28px;width:85%}
+.track>div{flex:1;min-width:0}
+.track label,.track small{display:block;color:#d4e5ff;font-size:14px;font-weight:550;margin-bottom:7px}
+.arrow{color:#86b1ff;margin-top:22px}
+#latest,input{font-variant-numeric:tabular-nums;letter-spacing:-.04em;font-weight:650}
+#latest{display:block;font-size:clamp(28px,6.6vw,48px);line-height:1.23;overflow-wrap:anywhere}
+input{display:block;line-height:1.3;font-size:clamp(20px,4vw,27px);width:100%;max-width:245px;background:#ffffff14;border:1px solid #8da6d3;border-radius:12px;color:#fff;padding:10px 13px;min-height:48px;outline-color:#a6f1e0}
+input::placeholder{color:#bacdec;font-weight:450;letter-spacing:-.015em;font-size:.81em}
+input:focus{outline:2px solid #a6f1e0;outline-offset:2px}
+input[aria-invalid=true]{border-color:#ffce90}
+.state{border-top:1px solid #ffffff3d;margin-top:25px;padding-top:20px;align-items:flex-start;gap:11px}
+#light{width:10px;height:10px;margin-top:8px;border-radius:50%;background:#a6cafe;flex-shrink:0}
+.state[data-tone=good] #light{background:#75e8cc}
+.state[data-tone=update] #light,.state[data-tone=warn] #light{background:#ffd293}
+#status{font-size:18px;font-weight:650;letter-spacing:-.015em;line-height:1.35}
+#detail{color:#d8e6ff;font-size:14px;margin-top:4px;max-width:580px}
+.source{justify-content:space-between;flex-wrap:wrap;gap:6px 12px;padding:12px 4px 0}
+.link{gap:4px;min-height:32px}
+#problem{color:var(--warm);background:#ffefd6;font-size:14px;margin-top:14px;border-radius:12px;padding:12px 15px}
+.history{margin-top:33px}
+h2{font-size:24px;line-height:1.2;letter-spacing:-.04em}
+#only{font-size:13px;background:transparent;border-color:transparent;min-height:39px;padding:0 9px;color:var(--accent)}
+#only[aria-pressed=true]{background:var(--soft);border-color:#9bb4dc}
+.history>.row{margin-bottom:13px;flex-wrap:wrap;gap:4px}
+#list{border:1px solid var(--line);border-radius:20px;background:var(--paper);overflow:hidden}
+details+details{border-top:1px solid var(--line)}
+summary{padding:18px 22px;display:flex;align-items:center;gap:13px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:focus-visible{outline-offset:-4px}
+.version{font-size:19px;font-weight:670;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+.tag{color:var(--accent);background:var(--soft);font-size:12px;font-weight:650;padding:3px 9px;border-radius:7px}
+.tag.installed{color:var(--green);background:#d6f7ed}
+summary time{color:var(--muted);font-size:14px;margin-left:auto}
+.chev{width:17px;height:17px;color:var(--muted)}
+details[open] .chev{transform:rotate(180deg)}
+.notes{padding:1px 22px 19px;font-size:15px;line-height:1.55;overflow-wrap:anywhere}
+.notes h3{margin:10px 0 6px;font-size:16px}
+.notes p,.notes ul{margin:0 0 10px}
+.notes ul{padding-left:21px}
+.notes li+li{margin-top:6px}
+.notes li::marker{color:var(--accent)}
+.notes code{font: .92em ui-monospace,Menlo,monospace;background:var(--soft);padding:1px 3px;border-radius:4px}
+.notes a{display:inline-flex;align-items:center;gap:4px;min-height:40px}
+#empty{color:var(--muted);padding:20px}
+body>footer{margin-top:25px;color:var(--muted);font-size:13px;line-height:1.6}
+body>footer p+p{margin-top:7px}
+@media(hover:hover){button:hover,summary:hover{background:var(--soft)}a:hover{text-decoration:underline}}
+@media(max-width:655px){
+ body{padding-inline:15px}
+ body>header{padding:24px 1px 18px}
+ .wordmark{gap:9px}
+ .mark{width:43px;height:43px}
+ .brand{font-size:11px}
+ #refresh{font-size:13px;padding:0 10px}
+ .hero{border-radius:21px;padding:23px 20px 21px}
+ .track{width:100%;gap:13px;align-items:flex-end}
+ #latest{min-height:48px;display:flex;align-items:center}
+ .track label,.track small{font-size:13px}
+ .track .arrow{width:23px;margin:0 0 10px}
+ .art{opacity:.26;right:-90px}
+ #status{font-size:17px}
+ .state{margin-top:20px;padding-top:16px}
+ .history{margin-top:21px}
+ h2{font-size:21px}
+ summary{padding:16px;gap:9px}
+ summary time{font-size:13px}
+ .notes{padding:2px 16px 14px}
+ .tag{font-size:11px;padding:3px 6px}
+ .version{font-size:17px}
+ input{padding:8px 9px}
+ .source{padding-top:10px}
+}
+@media(max-width:405px){
+ .track{gap:9px}
+ .hero{padding-inline:16px}
+ #refresh span{display:none}
+ #refresh{width:44px;justify-content:center}
+ .track label,.track small{font-size:12px}
+ .source{gap:0}
+}
+@media(max-width:350px){
+ .wordmark{gap:6px}
+ .hero{padding-inline:14px}
+ .track{gap:8px}
+ .track .arrow{width:17px}
+ summary{flex-wrap:wrap}
+ .tag{font-size:10px}
+ .track label,.track small{font-size:11px}
+}
+@media(prefers-color-scheme:dark){
+ :root{color-scheme:dark;--text:#f0f3ff;--paper:#192237;--line:#34435e;--muted:#b0bfd8;--accent:#99c1ff;--soft:#263959;--green:#97efd9;--warm:#ffdb9d}
+ body{background:#10182a}
+ .tag.installed{background:#17443e}
+ #problem{background:#49351e}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wordmark">
+    <svg class="mark" aria-hidden="true" viewBox="0 0 56 56">
+      <rect x="1" y="1" width="54" height="54" rx="15" fill="#2157c8"/>
+      <path d="m11 31 17 10 17-10v5L28 46 11 36Z" fill="#93b9ff"/>
+      <path d="m11 23 17 10 17-10v5L28 38 11 28Z" fill="#d2e3ff"/>
+      <path d="m11 20 17-10 17 10-17 10Z" fill="white"/>
+      <path d="m23 21 5-5 5 5M28 17v7" stroke="#2157c8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </svg>
+    <div><div class="brand">JinSB</div><h1>Release Check</h1></div>
+  </div>
+  <button id="refresh" type="button" aria-label="Veröffentlichungen aktualisieren">
+    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5v6h-6M4 19v-6h6M5 8a8 8 0 0 1 14.5.5L20 11M4 13l.5 2.5A8 8 0 0 0 19 16"/></svg>
+    <span>Aktualisieren</span>
+  </button>
+</header>
+<main>
+  <section class="hero" aria-label="Versionsvergleich">
+    <svg class="art" viewBox="0 0 200 240" fill="none" stroke-width="1.25" aria-hidden="true">
+      <g stroke="#77afff"><path d="M53 8 168 75 295 3M53 27 168 94 295 22M53 46 168 113 295 41M53 65 168 132 295 60M53 84 168 151 295 79M53 103 168 170 295 98M53 122 168 189 295 117M53 141 168 208 295 136M53 160 168 227 295 155"/></g>
+      <path d="M53 65 168 132 295 60" stroke="#bce3ff" stroke-width="3"/>
+    </svg>
+    <div class="track">
+      <div>
+        <label for="installed">Deine Version</label>
+        <input id="installed" type="text" spellcheck="false" maxlength="64" autocorrect="off" autocomplete="off" autocapitalize="off" enterkeyhint="done" placeholder="z. B. 2.4.0" aria-describedby="detail">
+      </div>
+      <svg class="arrow" width="34" height="28" viewBox="0 0 34 28" aria-hidden="true"><path d="M1 14h30m-10-10 10 10-10 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div><small>Neueste stabile Version</small><span id="latest">–</span></div>
+    </div>
+    <div class="state" role="status" id="state">
+      <span id="light"></span>
+      <div><p id="status">Suche nach neuen Versionen …</p><p id="detail">Die Versionsnummer findest du in JinSB.</p></div>
+    </div>
+  </section>
+  <div class="source">
+    <span class="stamp" id="stamp">Lade GitHub-Veröffentlichungen …</span>
+    <a class="link" href="https://github.com/34306/jinsb/releases" rel="noopener noreferrer" target="_blank">Alle Releases auf GitHub ↗</a>
+  </div>
+  <p id="problem" role="alert" hidden></p>
+  <section class="history" aria-label="Versionsverlauf">
+    <div class="row"><h2>Änderungen</h2><button id="only" type="button" aria-pressed="false" hidden>Nur neuere</button></div>
+    <div id="list"><p id="empty">Lade Versionshinweise …</p></div>
+  </section>
+  <noscript>Für den Vergleich ist JavaScript erforderlich. Über den GitHub-Link kannst du alle Versionen direkt ansehen.</noscript>
+</main>
+<footer>
+  <p>Beim Öffnen und bei jeder Aktualisierung fragt diese Seite die letzten 50 Veröffentlichungen von 34306/jinsb auf GitHub ab. Der Vergleich berücksichtigt stabile Versionen. Die Hinweise erscheinen im Original.</p>
+  <p id="storage">Deine Versionsangabe und die letzte erfolgreiche Abfrage bleiben in diesem Browser. Deine Version wird nicht an GitHub gesendet.</p>
+</footer>
+<script>
+'use strict';
+const API = 'https://api.github.com/repos/34306/jinsb/releases?per_page=50';
+const RELEASES = 'https://github.com/34306/jinsb/releases';
+const KEY = 'jinsb.release-check.v1.';
+const get = id => document.getElementById(id);
+const input = get('installed');
+let historyRows = [], checked = 0, busy = false, problem = '', onlyNew = false;
+
+function version(value) {
+  if (typeof value !== 'string' || value.length > 64) return null;
+  const m = /^v?(\d{1,6})\.(\d{1,6})(?:\.(\d{1,6}))?(?:-([\da-z-]+(?:\.[\da-z-]+)*))?(?:\+[\da-z-]+(?:\.[\da-z-]+)*)?$/i.exec(value.trim());
+  return m ? { parts:[+m[1],+m[2],+(m[3] || 0)], preview:!!m[4] } : null;
+}
+
+// Compare a stable release against the entered version. A final version
+// supersedes a prerelease with the same three numeric components.
+function compare(stable,user) {
+  for (let i=0;i<3;i++) {
+    if (stable.parts[i]!==user.parts[i]) return stable.parts[i]-user.parts[i];
+  }
+  return user.preview ? 1 : 0;
+}
+function releases(rows) {
+  if (!Array.isArray(rows)) return [];
+  const out=[], seen=new Set();
+  for (const row of rows.slice(0,50)) {
+    if (!row || row.draft || row.prerelease) continue;
+    const parsed=version(row.tag_name);
+    if (!parsed || parsed.preview) continue;
+    const id=parsed.parts.join('.');
+    if (seen.has(id)) continue;
+    seen.add(id);
+    const date=Date.parse(row.published_at);
+    out.push({ tag_name:row.tag_name.trim(), parsed,
+      published_at:Number.isFinite(date) ? new Date(date).toISOString() : null,
+      body:typeof row.body==='string' ? row.body.slice(0,24000) : '' });
+  }
+  return out.sort((a,b)=>compare(b.parsed,a.parsed));
+}
+function local(key,value) {
+  try {
+    if (value===undefined) return JSON.parse(localStorage.getItem(KEY+key) || 'null');
+    if (value===null) localStorage.removeItem(KEY+key);
+    else localStorage.setItem(KEY+key,JSON.stringify(value));
+  } catch {
+    get('storage').textContent='Dein Browser erlaubt hier keine dauerhafte Speicherung. Deine Versionsangabe bleibt auf dieser Seite und wird nicht an GitHub gesendet.';
+  }
+  return null;
+}
+function el(tag,text,cls) {
+  const node=document.createElement(tag);
+  if (text!==undefined) node.textContent=text;
+  if (cls) node.className=cls;
+  return node;
+}
+function notice(title,detail,tone='') {
+  get('state').dataset.tone=tone;
+  get('status').textContent=title;
+  get('detail').textContent=detail;
+}
+function renderStatus() {
+  const user=version(input.value), latest=historyRows[0], invalid=!!input.value.trim() && !user;
+  input.setAttribute('aria-invalid',String(invalid));
+  get('latest').textContent=latest ? latest.tag_name : '–';
+  get('stamp').textContent=checked ? (problem ? 'Gespeichert am ' : 'Geprüft am ')+
+    new Date(checked).toLocaleString('de-DE',{dateStyle:'short',timeStyle:'short'}) :
+    busy ? 'Lade GitHub-Veröffentlichungen …' : 'Noch keine Daten';
+  if (!user || !latest) onlyNew=false;
+  get('only').hidden=!user || !latest;
+  get('only').setAttribute('aria-pressed',String(onlyNew));
+  get('only').textContent=onlyNew ? 'Alle anzeigen' : 'Nur neuere';
+  get('problem').hidden=!problem;
+  get('problem').textContent=problem;
+  if (invalid) {
+    notice('Versionsnummer prüfen','Gib zum Beispiel 2.6 oder 2.6.0 ein. Auch v2.6.0 und 2.6.0-beta.1 sind möglich.','warn');
+  } else if (busy) {
+    notice('Suche nach neuen Versionen …',latest ? 'Bis dahin siehst du die zuletzt gespeicherten Hinweise.' : 'Die Veröffentlichungen werden direkt von GitHub geladen.');
+  } else if (!latest) {
+    notice('Kein Vergleich möglich','Versuche es erneut oder öffne die Releases direkt auf GitHub.','warn');
+  } else if (!user) {
+    notice('Welche Version nutzt du?','Trage oben deine installierte JinSB-Version ein. Der Vergleich startet automatisch.');
+  } else {
+    const diff=compare(latest.parsed,user);
+    const saved=!!problem;
+    const newer=historyRows.filter(r=>compare(r.parsed,user)>0).length;
+    if (diff>0) notice(saved ? 'Neuere Version im gespeicherten Stand' : 'Update verfügbar',
+      'Von '+input.value.trim()+' auf '+latest.tag_name+'. '+(newer===1?'Eine neuere Version in der Liste.':newer+' neuere Versionen in der Liste.'),'update');
+    else if (diff===0) notice(saved ? 'Gespeicherte Version stimmt überein' : 'Du bist auf dem neuesten Stand',
+      'Deine Version entspricht der '+(saved?'zuletzt gespeicherten':'neuesten')+' stabilen Veröffentlichung.','good');
+    else notice('Deine Version liegt vorn','Deine Angabe ist höher als die höchste stabile Version in dieser Liste.');
+  }
+}
+
+// Keep upstream notes as text. Support headings, bullet lists and inline code,
+// never HTML, remote images or URLs supplied in a release body.
+function addNotes(node,body) {
+  let list=null;
+  for (const line of (body.trim() || 'Für diese Version gibt es keine Versionshinweise.').split(/\r?\n/)) {
+    const bullet=/^\s*[-*+]\s+/.test(line), heading=/^#{1,6}\s+/.test(line);
+    if (!bullet) list=null;
+    if (!line.trim()) continue;
+    if (bullet && !list) { list=el('ul'); node.append(list); }
+    const block=el(bullet?'li':heading?'h3':'p');
+    const parts=line.replace(/^(?:\s*[-*+]|#{1,6})\s+/,'').split('\x60');
+    for (let i=0;i<parts.length;i++) {
+      if (i%2 && i===parts.length-1) block.append('\x60'+parts[i]);
+      else block.append(i%2 ? el('code',parts[i]) : parts[i]);
+    }
+    (list || node).append(block);
+  }
+}
+function drawList() {
+  const user=version(input.value), box=get('list');
+  const opened=new Set([...box.querySelectorAll('details[open]')].map(node=>node.dataset.tag));
+  const firstRender=!box.querySelector('details');
+  const fragment=document.createDocumentFragment();
+  function show(row) { return !onlyNew || (user && compare(row.parsed,user)>0); }
+  const visible=historyRows.filter(show);
+  const oldTags=new Set([...box.querySelectorAll('details')].map(node=>node.dataset.tag));
+  for (const row of visible) {
+    const d=el('details'), summary=el('summary'), notes=el('div',undefined,'notes');
+    d.dataset.tag=row.tag_name;
+    d.open=opened.has(row.tag_name) || ((firstRender || !oldTags.has(row.tag_name)) && row===visible[0]);
+    summary.append(el('span',row.tag_name,'version'));
+    if (user && compare(row.parsed,user)===0) summary.append(el('span','Installiert','tag installed'));
+    else if (row===historyRows[0]) summary.append(el('span','Neueste','tag'));
+    if (row.published_at) {
+      const time=el('time',new Date(row.published_at).toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'}));
+      time.dateTime=row.published_at;
+      summary.append(time);
+    }
+    const chevron=el('span','⌄','chev');
+    chevron.setAttribute('aria-hidden','true');
+    summary.append(chevron);
+    d.append(summary,notes);
+    function fill() {
+      if (!d.open || notes.childNodes.length) return;
+      addNotes(notes,row.body);
+      const link=el('a','Release auf GitHub öffnen ↗');
+      link.href=RELEASES+'/tag/'+encodeURIComponent(row.tag_name);
+      link.target='_blank'; link.rel='noopener noreferrer';
+      notes.append(link);
+    }
+    d.addEventListener('toggle',fill); fill();
+    fragment.append(d);
+  }
+  if (!visible.length) {
+    const msg=historyRows.length ? 'Keine neueren Versionen in dieser Liste.' :
+      busy ? 'Lade Versionshinweise …' : 'Sobald GitHub erreichbar ist, erscheinen hier die Versionshinweise.';
+    const empty=el('p',msg); empty.id='empty';
+    fragment.append(empty);
+  }
+  box.replaceChildren(fragment);
+}
+function render() { renderStatus(); drawList(); }
+
+async function update() {
+  if (busy) return;
+  busy=true; problem='';
+  get('refresh').disabled=true;
+  render();
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),12000);
+  try {
+    const response=await fetch(API,{signal:controller.signal,credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer'});
+    if (response.status===403 || response.status===429) throw Error('limit');
+    if (!response.ok) throw Error('http');
+    const data=releases(await response.json());
+    if (!data.length) throw Error('empty');
+    checked=Date.now(); historyRows=data;
+    local('cache',{checked,rows:data});
+  } catch (error) {
+    const reason=error.message==='limit' ? 'GitHub begrenzt die Abfragen gerade. Bitte versuche es später erneut.' :
+      error.message==='empty' ? 'GitHub hat keine vergleichbaren stabilen Versionen geliefert.' :
+      error.name==='AbortError' ? 'GitHub hat nicht rechtzeitig geantwortet.' :
+      'Die Veröffentlichungen konnten nicht von GitHub geladen werden.';
+    problem=reason+(checked ? ' Angezeigt wird der letzte erfolgreiche Abruf.' : '');
+  } finally {
+    clearTimeout(timeout);
+    busy=false;
+    get('refresh').disabled=false;
+    render();
+  }
+}
+
+function start() {
+  const previous=local('installed');
+  if (version(previous)) input.value=previous;
+  const saved=local('cache');
+  if (saved && Number.isFinite(saved.checked) && saved.checked>0 && saved.checked<=Date.now()) {
+    historyRows=releases(saved.rows);
+    if (historyRows.length) checked=saved.checked;
+  }
+  input.addEventListener('input',()=>{
+    const text=input.value.trim();
+    if (!text || version(text)) local('installed',text || null);
+    render();
+  });
+  input.addEventListener('keydown',e=>{ if (e.key==='Enter') input.blur(); });
+  get('refresh').addEventListener('click',update);
+  get('only').addEventListener('click',()=>{onlyNew=!onlyNew;render();});
+  update();
+}
+start();
+</script>
+</body>
+</html>
