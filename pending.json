@@ -1,1 +1,7 @@
-{}
+{
+  "com.fluxxis.lineageqs": {
+    "origin": "https://fluxxis.github.io/jinsb-pixelpet/repo.json",
+    "name": "LineageQS",
+    "summary": "Android-style Control Center for iOS 27. Pick an accent colour in jinsb. Mobile Data toggles the SIM/eSIM already chosen for internet and does not close the panel."
+  }
+}
