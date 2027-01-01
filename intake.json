@@ -1,7 +1,673 @@
 {
   "sources": [],
   "de": {
-    "com.fluxxis.lineageqs": "Bietet ein Android-ähnliches Kontrollzentrum mit wählbarer Akzentfarbe und schaltet die bereits für das Internet ausgewählte SIM oder eSIM für mobile Daten um, ohne das Panel zu schließen."
+    "com.fluxxis.lineageqs": "Bietet ein Android-ähnliches Kontrollzentrum mit wählbarer Akzentfarbe und schaltet die bereits für das Internet ausgewählte SIM oder eSIM für mobile Daten um, ohne das Panel zu schließen.",
+    "com.diditweaks.alarmalpha": "Passt das Weckersymbol an.",
+    "com.diditweaks.alwaysshowhomebar": "Passt die Gestenleiste an.",
+    "com.diditweaks.autohidehomebar": "Blendet die Gestenleiste aus.",
+    "com.diditweaks.badgealpha": "Passt die App-Kennzeichen an.",
+    "com.diditweaks.badgeglow": "Passt die App-Kennzeichen an.",
+    "com.diditweaks.badgescale": "Passt die App-Kennzeichen an.",
+    "com.diditweaks.badgetint": "Passt die App-Kennzeichen an.",
+    "com.diditweaks.batteryalpha": "Passt das Batteriesymbol an.",
+    "com.diditweaks.batteryscale": "Passt das Batteriesymbol an.",
+    "com.diditweaks.batterytint": "Passt das Batteriesymbol an.",
+    "com.diditweaks.bluetoothalpha": "Passt das Bluetooth-Symbol an.",
+    "com.diditweaks.carrieralpha": "Passt den Anbieternamen an.",
+    "com.diditweaks.ccalpha": "Passt das Kontrollzentrum an.",
+    "com.diditweaks.ccbackgroundtint": "Passt das Kontrollzentrum an.",
+    "com.diditweaks.ccbluralpha": "Passt das Kontrollzentrum an.",
+    "com.diditweaks.cccornerradius": "Passt das Kontrollzentrum an.",
+    "com.diditweaks.cciconalpha": "Passt das Kontrollzentrum an.",
+    "com.diditweaks.cciconscale": "Passt das Kontrollzentrum an.",
+    "com.diditweaks.ccmodulealpha": "Passt das Kontrollzentrum an.",
+    "com.diditweaks.ccmodulecornerradius": "Passt das Kontrollzentrum an.",
+    "com.diditweaks.ccoffsety": "Passt das Kontrollzentrum an.",
+    "com.diditweaks.ccscale": "Passt das Kontrollzentrum an.",
+    "com.diditweaks.clockscale": "Passt die Uhr an.",
+    "com.diditweaks.coversheetalpha": "Passt die Heute-Ansicht an.",
+    "com.diditweaks.coversheetcornerradius": "Passt die Heute-Ansicht an.",
+    "com.diditweaks.coversheettint": "Passt die Heute-Ansicht an.",
+    "com.diditweaks.deckswitcheralpha": "Passt den App-Umschalter an.",
+    "com.diditweaks.dockalpha": "Passt das Dock an.",
+    "com.diditweaks.dockcornerradius": "Passt das Dock an.",
+    "com.diditweaks.dockglow": "Passt das Dock an.",
+    "com.diditweaks.dockoffsety": "Passt das Dock an.",
+    "com.diditweaks.docktint": "Passt das Dock an.",
+    "com.diditweaks.fluidswitcheralpha": "Passt den App-Umschalter an.",
+    "com.diditweaks.folderalpha": "Passt die Ordner an.",
+    "com.diditweaks.foldercornerradius": "Passt die Ordner an.",
+    "com.diditweaks.folderglow": "Passt die Ordner an.",
+    "com.diditweaks.foldertint": "Passt die Ordner an.",
+    "com.diditweaks.homeindicatoralpha": "Passt die Gestenleiste an.",
+    "com.diditweaks.homeindicatorlockalpha": "Passt die Gestenleiste an.",
+    "com.diditweaks.homeindicatoroffsety": "Passt die Gestenleiste an.",
+    "com.diditweaks.homeindicatorwidth": "Passt die Gestenleiste an.",
+    "com.diditweaks.homescreenblur": "Passt die Home-Screen-Symbole an.",
+    "com.diditweaks.homescreendim": "Passt die Home-Screen-Symbole an.",
+    "com.diditweaks.homescreentint": "Passt die Home-Screen-Symbole an.",
+    "com.diditweaks.iconcontainerscale": "Passt die Home-Screen-Symbole an.",
+    "com.diditweaks.iconcornerradius": "Passt die Home-Screen-Symbole an.",
+    "com.diditweaks.iconglow": "Passt die Home-Screen-Symbole an.",
+    "com.diditweaks.iconlabelalpha": "Passt die Home-Screen-Symbole an.",
+    "com.diditweaks.iconlabelscale": "Passt die Home-Screen-Symbole an.",
+    "com.diditweaks.iconoffsetx": "Passt die Home-Screen-Symbole an.",
+    "com.diditweaks.iconscale": "Passt die Home-Screen-Symbole an.",
+    "com.diditweaks.locationalpha": "Passt den Ortungsindikator an.",
+    "com.diditweaks.lockcamerahide": "Passt die Kamera-Verknüpfung auf dem Sperrbildschirm an.",
+    "com.diditweaks.lockclockalpha": "Passt die Uhr an.",
+    "com.diditweaks.lockclockscale": "Passt die Uhr an.",
+    "com.diditweaks.lockclocktint": "Passt die Uhr an.",
+    "com.diditweaks.lockdatealpha": "Passt den Sperrbildschirm an.",
+    "com.diditweaks.lockflashlighthide": "Passt die Taschenlampen-Verknüpfung auf dem Sperrbildschirm an.",
+    "com.diditweaks.lockhomebarauto": "Blendet die Gestenleiste aus.",
+    "com.diditweaks.lockmediaoffsety": "Passt den Sperrbildschirm an.",
+    "com.diditweaks.lockscreenblur": "Passt den Sperrbildschirm an.",
+    "com.diditweaks.lockscreenglow": "Passt den Sperrbildschirm an.",
+    "com.diditweaks.lockscreentint": "Passt den Sperrbildschirm an.",
+    "com.diditweaks.lockstatusbaralpha": "Passt den Sperrbildschirm an.",
+    "com.diditweaks.mediacontrolsalpha": "Passt die Mediensteuerung an.",
+    "com.diditweaks.nograbber": "Passt das jeweilige Element an.",
+    "com.diditweaks.nohomebar": "Passt die Gestenleiste an.",
+    "com.diditweaks.nopagedots": "Passt die Seitenpunkte an.",
+    "com.diditweaks.notificationalpha": "Lässt Mitteilungsbanner beim Erscheinen aufspringen und federn.",
+    "com.diditweaks.notificationoffsety": "Lässt Mitteilungsbanner beim Erscheinen aufspringen und federn.",
+    "com.diditweaks.pagedotsalpha": "Passt die Seitenpunkte an.",
+    "com.diditweaks.passcodealpha": "Passt die Code-Eingabe an.",
+    "com.diditweaks.passcodebuttonalpha": "Passt die Code-Eingabe an.",
+    "com.diditweaks.passcodebuttonscale": "Passt die Code-Eingabe an.",
+    "com.diditweaks.passcodescale": "Passt die Code-Eingabe an.",
+    "com.diditweaks.passcodetint": "Passt die Code-Eingabe an.",
+    "com.diditweaks.powerdownalpha": "Passt den Ausschaltbildschirm an.",
+    "com.diditweaks.searchpillalpha": "Passt das Suchfeld an.",
+    "com.diditweaks.signalalpha": "Passt die Empfangsbalken an.",
+    "com.diditweaks.sirisuggestionalpha": "Passt die Siri-Vorschläge an.",
+    "com.diditweaks.spotlightalpha": "Passt die Spotlight-Oberfläche an.",
+    "com.diditweaks.spotlightscale": "Passt die Spotlight-Oberfläche an.",
+    "com.diditweaks.statusbaralpha": "Passt die Statusleiste an.",
+    "com.diditweaks.statusbarglow": "Passt die Statusleiste an.",
+    "com.diditweaks.statusbaroffsety": "Passt die Statusleiste an.",
+    "com.diditweaks.statusbarscale": "Passt die Statusleiste an.",
+    "com.diditweaks.statusbartint": "Passt die Statusleiste an.",
+    "com.diditweaks.switcheralpha": "Passt den App-Umschalter an.",
+    "com.diditweaks.switcherbackgroundalpha": "Passt den App-Umschalter an.",
+    "com.diditweaks.switcherbackgroundtint": "Passt den App-Umschalter an.",
+    "com.diditweaks.switchercornerradius": "Passt den App-Umschalter an.",
+    "com.diditweaks.switchercornertint": "Passt den App-Umschalter an.",
+    "com.diditweaks.switcherhomebarauto": "Blendet den App-Umschalter aus.",
+    "com.diditweaks.switchericonalpha": "Passt den App-Umschalter an.",
+    "com.diditweaks.switchericonscale": "Passt den App-Umschalter an.",
+    "com.diditweaks.switcheroffsety": "Passt den App-Umschalter an.",
+    "com.diditweaks.switcherscale": "Passt den App-Umschalter an.",
+    "com.diditweaks.switchertint": "Passt den App-Umschalter an.",
+    "com.diditweaks.timealpha": "Passt die Uhr an.",
+    "com.diditweaks.todayviewalpha": "Passt die Heute-Ansicht an.",
+    "com.diditweaks.todayviewcornerradius": "Passt die Heute-Ansicht an.",
+    "com.diditweaks.todayviewscale": "Passt die Heute-Ansicht an.",
+    "com.diditweaks.todayviewtint": "Passt die Heute-Ansicht an.",
+    "com.diditweaks.volumehudalpha": "Passt die Lautstärkeanzeige an.",
+    "com.diditweaks.volumehudscale": "Passt die Lautstärkeanzeige an.",
+    "com.diditweaks.vpnalpha": "Passt das VPN-Symbol an.",
+    "com.diditweaks.widgetalpha": "Passt die Widgets an.",
+    "com.diditweaks.widgetcornerradius": "Passt die Widgets an.",
+    "com.diditweaks.widgetoffsety": "Passt die Widgets an.",
+    "com.cla33ic.camerabutton": "Legt fest, was ein- oder zweimaliges Drücken der Camera Control ausführt, etwa die Taschenlampe, eine App oder einen Kurzbefehl.",
+    "com.eilan.iconbreath": "Lässt die Symbole auf dem Home-Bildschirm sanft wie Wellen atmen und kann den Effekt wieder deaktivieren.",
+    "com.fadinglmfao.showbordersplus": "Gibt den Home-Screen-Symbolen eine klare Umrandung wie bei Apples Einstellung Show Borders.",
+    "com.fluxxis.hidetelegramplaque": "Blendet das Telegram-Schild am oberen Bildschirmrand aus.",
+    "com.fluxxis.qennntwindows": "Öffnet eine gehaltene App-Karte aus dem App-Umschalter in einem kleinen schwebenden Fenster.",
+    "com.jinsb.carrieroverride": "Ändert die Namen der primären und sekundären SIM live oder speichert sie als Statusleisten-Überschreibung.",
+    "com.julien.wazehud": "Ergänzt Waze um die Durchschnittsgeschwindigkeit bei Abschnittskontrollen sowie akustische Warnungen vor Blitzern, Polizei und Abschnittskontrollen.",
+    "com.jxyytf.shortlook": "Beleuchtet den Sperrbildschirm bei Mitteilungen mit großem Symbol oder Kontaktbild, Namen und den App-Farben.",
+    "com.leonardobaptiste.eagledock": "Gestaltet das Dock mit getöntem Glas, diffusem Licht und einem Reflex hinter den Symbolen in drei Varianten.",
+    "com.leonardobaptiste.eagleisland": "Synchronisiert Farbverlauf, Licht und Ausschnitt der Dynamic Island mit ihren Animationen.",
+    "com.noiconglass.ios27": "Entfernt den Liquid-Glass- beziehungsweise 3D-Glaseffekt und die reflektierenden Kanten von Home-Screen-Symbolen.",
+    "com.noiconglass.transparentdock": "Macht den Dock-Hintergrund vollständig oder leicht einstellbar transparent, ohne die Symbole auszublenden.",
+    "com.romashkatea.fluidity": "Ändert die Geschwindigkeit der SpringBoard-Animationen beim Öffnen und Schließen von Apps live ohne Respring.",
+    "com.tian.roundwindow": "Rundet die Ecken schwebender Fenster und aktualisiert sie passend zum Hell- oder Dunkelmodus.",
+    "com.tweakkinn.closelock": "Sperrt ein iPhone Duo beim Zuklappen, außer wenn gerade eine App im Vordergrund ist.",
+    "com.vityaig1.backdrop": "Ermöglicht eine Zurück-Geste vom Bildschirmrand mit einer dem Finger folgenden Material-Animation.",
+    "com.wangwenbo.statusbar.trio": "Zeigt Akku, Empfang und Netzwerkgeschwindigkeit gemeinsam in der Statusleiste an.",
+    "io.github.finlayacc.gravitylite": "Bewegt Symbole und Widgets beim Schütteln mit der separaten Gravity-Lite-App.",
+    "io.github.mattisklein.breitbild": "Öffnet native Vollbildvideos in Quiche direkt im Querformat und wechselt danach zurück ins Hochformat.",
+    "local.fivecolumns": "Ordnet fünf Symbole nebeneinander auf Home-Screen-Seiten an und passt Zeilen, Größe, Beschriftungen und Abstände an.",
+    "local.fiveicondock": "Erweitert das Dock auf fünf Symbole und passt deren Größe an.",
+    "local.island.stats": "Zeigt Statistiken oberhalb der Dynamic Island an.",
+    "local.lockscreen15": "Stellt das Erscheinungsbild des iOS-15-Sperrbildschirms mit schmaler Uhr, Datum, Schloss und Mitteilungen nach.",
+    "local.respring.binds": "Löst einen Respring über festgelegte Tastenkombinationen aus."
   },
-  "english": {}
+  "english": {
+    "com.diditweaks.alarmalpha": [
+      "AlarmAlpha",
+      "Status Bar"
+    ],
+    "com.diditweaks.alwaysshowhomebar": [
+      "AlwaysShowHomeBar",
+      "Home Screen"
+    ],
+    "com.diditweaks.autohidehomebar": [
+      "AutoHideHomeBar",
+      "Home Screen"
+    ],
+    "com.diditweaks.badgealpha": [
+      "BadgeAlpha",
+      "Home Screen"
+    ],
+    "com.diditweaks.badgeglow": [
+      "BadgeGlow",
+      "Visual Effects"
+    ],
+    "com.diditweaks.badgescale": [
+      "BadgeScale",
+      "Home Screen"
+    ],
+    "com.diditweaks.badgetint": [
+      "BadgeTint",
+      "Home Screen"
+    ],
+    "com.diditweaks.batteryalpha": [
+      "BatteryAlpha",
+      "Status Bar"
+    ],
+    "com.diditweaks.batteryscale": [
+      "BatteryScale",
+      "Status Bar"
+    ],
+    "com.diditweaks.batterytint": [
+      "BatteryTint",
+      "Status Bar"
+    ],
+    "com.diditweaks.bluetoothalpha": [
+      "BluetoothAlpha",
+      "Status Bar"
+    ],
+    "com.diditweaks.carrieralpha": [
+      "CarrierAlpha",
+      "Status Bar"
+    ],
+    "com.diditweaks.ccalpha": [
+      "CCAlpha",
+      "Control Center"
+    ],
+    "com.diditweaks.ccbackgroundtint": [
+      "CCBackgroundTint",
+      "Control Center"
+    ],
+    "com.diditweaks.ccbluralpha": [
+      "CCBlurAlpha",
+      "Control Center"
+    ],
+    "com.diditweaks.cccornerradius": [
+      "CCCornerRadius",
+      "Control Center"
+    ],
+    "com.diditweaks.cciconalpha": [
+      "CCIconAlpha",
+      "Control Center"
+    ],
+    "com.diditweaks.cciconscale": [
+      "CCIconScale",
+      "Control Center"
+    ],
+    "com.diditweaks.ccmodulealpha": [
+      "CCModuleAlpha",
+      "Control Center"
+    ],
+    "com.diditweaks.ccmodulecornerradius": [
+      "CCModuleCornerRadius",
+      "Control Center"
+    ],
+    "com.diditweaks.ccoffsety": [
+      "CCOffsetY",
+      "Control Center"
+    ],
+    "com.diditweaks.ccscale": [
+      "CCScale",
+      "Control Center"
+    ],
+    "com.diditweaks.clockscale": [
+      "ClockScale",
+      "Status Bar"
+    ],
+    "com.diditweaks.coversheetalpha": [
+      "CoverSheetAlpha",
+      "Lock Screen"
+    ],
+    "com.diditweaks.coversheetcornerradius": [
+      "CoverSheetCornerRadius",
+      "Lock Screen"
+    ],
+    "com.diditweaks.coversheettint": [
+      "CoverSheetTint",
+      "Lock Screen"
+    ],
+    "com.diditweaks.deckswitcheralpha": [
+      "DeckSwitcherAlpha",
+      "App Switcher"
+    ],
+    "com.diditweaks.dockalpha": [
+      "DockAlpha",
+      "Home Screen"
+    ],
+    "com.diditweaks.dockcornerradius": [
+      "DockCornerRadius",
+      "Home Screen"
+    ],
+    "com.diditweaks.dockglow": [
+      "DockGlow",
+      "Visual Effects"
+    ],
+    "com.diditweaks.dockoffsety": [
+      "DockOffsetY",
+      "Home Screen"
+    ],
+    "com.diditweaks.docktint": [
+      "DockTint",
+      "Home Screen"
+    ],
+    "com.diditweaks.fluidswitcheralpha": [
+      "FluidSwitcherAlpha",
+      "App Switcher"
+    ],
+    "com.diditweaks.folderalpha": [
+      "FolderAlpha",
+      "Home Screen"
+    ],
+    "com.diditweaks.foldercornerradius": [
+      "FolderCornerRadius",
+      "Home Screen"
+    ],
+    "com.diditweaks.folderglow": [
+      "FolderGlow",
+      "Visual Effects"
+    ],
+    "com.diditweaks.foldertint": [
+      "FolderTint",
+      "Home Screen"
+    ],
+    "com.diditweaks.homeindicatoralpha": [
+      "HomeIndicatorAlpha",
+      "Home Screen"
+    ],
+    "com.diditweaks.homeindicatorlockalpha": [
+      "HomeIndicatorLockAlpha",
+      "Lock Screen"
+    ],
+    "com.diditweaks.homeindicatoroffsety": [
+      "HomeIndicatorOffsetY",
+      "Home Screen"
+    ],
+    "com.diditweaks.homeindicatorwidth": [
+      "HomeIndicatorWidth",
+      "Home Screen"
+    ],
+    "com.diditweaks.homescreenblur": [
+      "HomeScreenBlur",
+      "Home Screen"
+    ],
+    "com.diditweaks.homescreendim": [
+      "HomeScreenDim",
+      "Home Screen"
+    ],
+    "com.diditweaks.homescreentint": [
+      "HomeScreenTint",
+      "Visual Effects"
+    ],
+    "com.diditweaks.iconcontainerscale": [
+      "IconContainerScale",
+      "Home Screen"
+    ],
+    "com.diditweaks.iconcornerradius": [
+      "IconCornerRadius",
+      "Home Screen"
+    ],
+    "com.diditweaks.iconglow": [
+      "IconGlow",
+      "Visual Effects"
+    ],
+    "com.diditweaks.iconlabelalpha": [
+      "IconLabelAlpha",
+      "Home Screen"
+    ],
+    "com.diditweaks.iconlabelscale": [
+      "IconLabelScale",
+      "Home Screen"
+    ],
+    "com.diditweaks.iconoffsetx": [
+      "IconOffsetX",
+      "Home Screen"
+    ],
+    "com.diditweaks.iconscale": [
+      "IconScale",
+      "Home Screen"
+    ],
+    "com.diditweaks.locationalpha": [
+      "LocationAlpha",
+      "Status Bar"
+    ],
+    "com.diditweaks.lockcamerahide": [
+      "LockCameraHide",
+      "Lock Screen"
+    ],
+    "com.diditweaks.lockclockalpha": [
+      "LockClockAlpha",
+      "Lock Screen"
+    ],
+    "com.diditweaks.lockclockscale": [
+      "LockClockScale",
+      "Lock Screen"
+    ],
+    "com.diditweaks.lockclocktint": [
+      "LockClockTint",
+      "Lock Screen"
+    ],
+    "com.diditweaks.lockdatealpha": [
+      "LockDateAlpha",
+      "Lock Screen"
+    ],
+    "com.diditweaks.lockflashlighthide": [
+      "LockFlashlightHide",
+      "Lock Screen"
+    ],
+    "com.diditweaks.lockhomebarauto": [
+      "LockHomeBarAuto",
+      "Lock Screen"
+    ],
+    "com.diditweaks.lockmediaoffsety": [
+      "LockMediaOffsetY",
+      "Lock Screen"
+    ],
+    "com.diditweaks.lockscreenblur": [
+      "LockScreenBlur",
+      "Lock Screen"
+    ],
+    "com.diditweaks.lockscreenglow": [
+      "LockScreenGlow",
+      "Visual Effects"
+    ],
+    "com.diditweaks.lockscreentint": [
+      "LockScreenTint",
+      "Lock Screen"
+    ],
+    "com.diditweaks.lockstatusbaralpha": [
+      "LockStatusBarAlpha",
+      "Lock Screen"
+    ],
+    "com.diditweaks.mediacontrolsalpha": [
+      "MediaControlsAlpha",
+      "Lock Screen"
+    ],
+    "com.diditweaks.nograbber": [
+      "NoGrabber",
+      "Home Screen"
+    ],
+    "com.diditweaks.nohomebar": [
+      "NoHomeBar",
+      "Home Screen"
+    ],
+    "com.diditweaks.nopagedots": [
+      "NoPageDots",
+      "Home Screen"
+    ],
+    "com.diditweaks.notificationalpha": [
+      "NotificationAlpha",
+      "Lock Screen"
+    ],
+    "com.diditweaks.notificationoffsety": [
+      "NotificationOffsetY",
+      "Lock Screen"
+    ],
+    "com.diditweaks.pagedotsalpha": [
+      "PageDotsAlpha",
+      "Home Screen"
+    ],
+    "com.diditweaks.passcodealpha": [
+      "PasscodeAlpha",
+      "Lock Screen"
+    ],
+    "com.diditweaks.passcodebuttonalpha": [
+      "PasscodeButtonAlpha",
+      "System"
+    ],
+    "com.diditweaks.passcodebuttonscale": [
+      "PasscodeButtonScale",
+      "System"
+    ],
+    "com.diditweaks.passcodescale": [
+      "PasscodeScale",
+      "Lock Screen"
+    ],
+    "com.diditweaks.passcodetint": [
+      "PasscodeTint",
+      "Lock Screen"
+    ],
+    "com.diditweaks.powerdownalpha": [
+      "PowerDownAlpha",
+      "System"
+    ],
+    "com.diditweaks.searchpillalpha": [
+      "SearchPillAlpha",
+      "Home Screen"
+    ],
+    "com.diditweaks.signalalpha": [
+      "SignalAlpha",
+      "Status Bar"
+    ],
+    "com.diditweaks.sirisuggestionalpha": [
+      "SiriSuggestionAlpha",
+      "System"
+    ],
+    "com.diditweaks.spotlightalpha": [
+      "SpotlightAlpha",
+      "System"
+    ],
+    "com.diditweaks.spotlightscale": [
+      "SpotlightScale",
+      "System"
+    ],
+    "com.diditweaks.statusbaralpha": [
+      "StatusBarAlpha",
+      "Status Bar"
+    ],
+    "com.diditweaks.statusbarglow": [
+      "StatusBarGlow",
+      "Visual Effects"
+    ],
+    "com.diditweaks.statusbaroffsety": [
+      "StatusBarOffsetY",
+      "Status Bar"
+    ],
+    "com.diditweaks.statusbarscale": [
+      "StatusBarScale",
+      "Status Bar"
+    ],
+    "com.diditweaks.statusbartint": [
+      "StatusBarTint",
+      "Status Bar"
+    ],
+    "com.diditweaks.switcheralpha": [
+      "SwitcherAlpha",
+      "App Switcher"
+    ],
+    "com.diditweaks.switcherbackgroundalpha": [
+      "SwitcherBackgroundAlpha",
+      "App Switcher"
+    ],
+    "com.diditweaks.switcherbackgroundtint": [
+      "SwitcherBackgroundTint",
+      "App Switcher"
+    ],
+    "com.diditweaks.switchercornerradius": [
+      "SwitcherCornerRadius",
+      "App Switcher"
+    ],
+    "com.diditweaks.switchercornertint": [
+      "SwitcherCornerTint",
+      "App Switcher"
+    ],
+    "com.diditweaks.switcherhomebarauto": [
+      "SwitcherHomeBarAuto",
+      "App Switcher"
+    ],
+    "com.diditweaks.switchericonalpha": [
+      "SwitcherIconAlpha",
+      "App Switcher"
+    ],
+    "com.diditweaks.switchericonscale": [
+      "SwitcherIconScale",
+      "App Switcher"
+    ],
+    "com.diditweaks.switcheroffsety": [
+      "SwitcherOffsetY",
+      "App Switcher"
+    ],
+    "com.diditweaks.switcherscale": [
+      "SwitcherScale",
+      "App Switcher"
+    ],
+    "com.diditweaks.switchertint": [
+      "SwitcherTint",
+      "App Switcher"
+    ],
+    "com.diditweaks.timealpha": [
+      "TimeAlpha",
+      "Status Bar"
+    ],
+    "com.diditweaks.todayviewalpha": [
+      "TodayViewAlpha",
+      "System"
+    ],
+    "com.diditweaks.todayviewcornerradius": [
+      "TodayViewCornerRadius",
+      "System"
+    ],
+    "com.diditweaks.todayviewscale": [
+      "TodayViewScale",
+      "System"
+    ],
+    "com.diditweaks.todayviewtint": [
+      "TodayViewTint",
+      "System"
+    ],
+    "com.diditweaks.volumehudalpha": [
+      "VolumeHUDAlpha",
+      "System"
+    ],
+    "com.diditweaks.volumehudscale": [
+      "VolumeHUDScale",
+      "System"
+    ],
+    "com.diditweaks.vpnalpha": [
+      "VPNAlpha",
+      "Status Bar"
+    ],
+    "com.diditweaks.widgetalpha": [
+      "WidgetAlpha",
+      "Home Screen"
+    ],
+    "com.diditweaks.widgetcornerradius": [
+      "WidgetCornerRadius",
+      "Home Screen"
+    ],
+    "com.diditweaks.widgetoffsety": [
+      "WidgetOffsetY",
+      "Home Screen"
+    ],
+    "com.cla33ic.camerabutton": [
+      "CameraButton",
+      "Gestures & Buttons"
+    ],
+    "com.eilan.iconbreath": [
+      "IconBreath",
+      "Home Screen"
+    ],
+    "com.fadinglmfao.showbordersplus": [
+      "Show Borders+",
+      "Home Screen"
+    ],
+    "com.fluxxis.hidetelegramplaque": [
+      "Hide Telegram Plaque",
+      "Apps"
+    ],
+    "com.fluxxis.qennntwindows": [
+      "Qennnt Windows",
+      "Multitasking"
+    ],
+    "com.jinsb.carrieroverride": [
+      "Carrier Override",
+      "Status Bar"
+    ],
+    "com.julien.wazehud": [
+      "Waze HUD",
+      "Apps"
+    ],
+    "com.jxyytf.shortlook": [
+      "ShortLook Reborn",
+      "Lock Screen"
+    ],
+    "com.leonardobaptiste.eagledock": [
+      "Eagle Dock",
+      "Dock"
+    ],
+    "com.leonardobaptiste.eagleisland": [
+      "Eagle Island",
+      "Dynamic Island"
+    ],
+    "com.noiconglass.ios27": [
+      "NoIconGlass",
+      "Home Screen"
+    ],
+    "com.noiconglass.transparentdock": [
+      "TransparentDock",
+      "Dock"
+    ],
+    "com.romashkatea.fluidity": [
+      "Fluidity",
+      "Animations"
+    ],
+    "com.tian.roundwindow": [
+      "RoundWindow",
+      "Multitasking"
+    ],
+    "com.tweakkinn.closelock": [
+      "CloseLock",
+      "Lock Screen"
+    ],
+    "com.vityaig1.backdrop": [
+      "Backdrop",
+      "Gestures & Buttons"
+    ],
+    "com.wangwenbo.statusbar.trio": [
+      "StatusBar Trio",
+      "Status Bar"
+    ],
+    "io.github.finlayacc.gravitylite": [
+      "Gravity Lite",
+      "Home Screen"
+    ],
+    "io.github.mattisklein.breitbild": [
+      "CineShift",
+      "Apps"
+    ],
+    "local.fivecolumns": [
+      "FiveColumns",
+      "Home Screen"
+    ],
+    "local.fiveicondock": [
+      "FiveIconDock",
+      "Dock"
+    ],
+    "local.island.stats": [
+      "IslandStats",
+      "System"
+    ],
+    "local.lockscreen15": [
+      "Lock Screen 15",
+      "Lock Screen"
+    ],
+    "local.respring.binds": [
+      "Respring Binds",
+      "System"
+    ]
+  }
 }
