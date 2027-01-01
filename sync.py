@@ -169,6 +169,37 @@ def entry(feed,p,old):
     else: result['icon']='icons/'+symbol(result)+'.png'
     return result
 
+# Only reviewed, ID-specific names may reach JinSB. Translated upstream
+# labels remain available to the reviewer in pending.json, never as defaults.
+def valid_label(value,sections):
+    if not isinstance(value,list) or len(value)!=2:return False
+    name,section=value
+    if not isinstance(section,str) or section not in sections:return False
+    if not isinstance(name,str) or not name or clean(name,85)!=name:return False
+    if not re.fullmatch(r'[ -~×·•’–—]+',name) or not re.search('[a-zA-Z0-9]',name):return False
+    # ASCII alone is not a language test. Reject known untranslated labels
+    # as well as common localized suffixes, even if they have no accents.
+    return not re.search(r'(?i)\b(?:atajos|silencio|activador|captura silenciosa|cerrar todo|heure et date|horloge|trong|tieng viet|zh-cn|zh-tw)\b',name)
+
+def english_labels(intake):
+    allowed=set(load('sections.json',[]))
+    labels=load('english.json',{})
+    for i,value in labels.items():
+        if not ID.fullmatch(i) or not valid_label(value,allowed):
+            raise ValueError(f'Invalid English metadata for {i}')
+    for i,value in intake.get('english',{}).items():
+        if i not in labels and ID.fullmatch(i) and valid_label(value,allowed):
+            labels[i]=value
+    return labels
+
+def present(rows,de,labels):
+    # This applies to every row, including cached releases and failed fetches.
+    # Variant references must use the final titles, too.
+    for p in rows:
+        p['name'],p['section']=labels[p['id']]
+    describe(rows,de)
+    rows.sort(key=lambda p:(p['name'].casefold(),p['id']))
+
 def describe(rows,de):
     grouped=collections.defaultdict(list)
     counts=collections.Counter(de[p['id']] for p in rows)
@@ -194,15 +225,21 @@ def describe(rows,de):
                     if len(label)>37:label=label[:36].rstrip()+'…'
                 if label==p['name'] or sum(q['name']==other['name'] for other in group)>1:
                     creator=re.split(r'[（(·,、/|]',q['author'])[0].strip()[:22] or q['id'].split('.')[0]
+                    # Keep attribution intact in 'author'. In German text, use
+                    # the package ID to disambiguate non-Latin creator names.
+                    if not creator.isascii():
+                        creator=q['id']
                     label+=' ('+creator+')'
                 if label not in examples:examples.append(label)
                 if len(examples)==2: break
             info='Eine ähnliche Variante' if len(rest)==1 else f'{len(rest)} ähnliche Varianten'
             p['description']+=' '+info+(' wie ' if len(rest)>2 else ' · ')+' und '.join(examples)+'.'
 
-def build(feeds,de,previous,complete,retired=None):
+def build(feeds,de,previous,complete,labels,retired=None):
     # Refresh the pinned providers first. A failed request never elects a new provider.
     old={p['id']:p for p in previous}
+    if set(old)-set(labels):
+        raise ValueError('Missing approved English metadata for published packages')
     retired=retired or {}
     pins={p['origin'] for p in previous}
     selected=[u for u in feeds if complete or u in pins]
@@ -225,8 +262,8 @@ def build(feeds,de,previous,complete,retired=None):
                 if de.get(i)=='SKIP':continue
                 if not resolve(feed,p.get('file')):continue
                 if i in old and feed!=old[i]['origin']:continue
-                if not de.get(i):
-                    pending.setdefault(i,dict(origin=feed,name=clean(p.get('name')),summary=clean(p.get('description'),420)))
+                if not de.get(i) or i not in labels:
+                    pending.setdefault(i,dict(origin=feed,name=clean(p.get('name')),section=clean(p.get('section')),summary=clean(p.get('description'),420)))
                     continue
                 candidates[i].append((feed,p))
                 seen.add(i)
@@ -251,8 +288,7 @@ def build(feeds,de,previous,complete,retired=None):
         if i not in seen and p['origin'] in unreadable and de.get(i) not in ('SKIP',None):
             rows.append(p)
     if previous and len(rows)<len(previous)*0.92:raise RuntimeError('Large drop in package count')
-    describe(rows,de)
-    rows.sort(key=lambda p:(p['name'].casefold(),p['id']))
+    present(rows,de,labels)
     return rows,pending,unreadable
 
 def load(name,default):
@@ -272,6 +308,9 @@ def additions(log,rows,now):
     pkgs={p['id']:p['name'] for p in rows}
     feeds=sorted({p['origin'] for p in rows})
     if not log: return dict(ids=sorted(pkgs),origins=feeds,events=[])
+    for event in log['events']:
+        for i in event['packages']:
+            if i in pkgs:event['packages'][i]=pkgs[i]
     new=sorted(set(pkgs)-set(log['ids']))
     providers=sorted(set(feeds)-set(log['origins']))
     if new or providers:
@@ -297,7 +336,8 @@ def run(full=False):
         feeds.extend(candidates)
     log=load('history.json',None)
     retired=(log or {}).get('retired',{})
-    rows,pending,failed=build(feeds,de,old,full,retired)
+    labels=english_labels(intake)
+    rows,pending,failed=build(feeds,de,old,full,labels,retired)
     if not rows:raise RuntimeError('Empty catalog')
     providers={p['origin'] for p in rows}
     catalog=dict(name='Atlas · JinSB',description=f'{len(rows)} Tweaks aus {len(providers)} Quellen · Deutsche Beschreibungen und Originaldownloads. Fremde Skripte wurden nicht ausgeführt oder auf Sicherheit geprüft.',icon='icons/atlas.png',packages=rows)
@@ -312,7 +352,7 @@ def run(full=False):
         log['retired']={i:v for i,v in retired.items() if i not in ids}
     save('history.json',log)
     queue=load('pending.json',{})
-    queue={k:v for k,v in queue.items() if k not in de and
+    queue={k:v for k,v in queue.items() if de.get(k)!='SKIP' and (not de.get(k) or k not in labels) and
            (v['origin'] in failed or (not full and v['origin'] not in {p['origin'] for p in old}))}
     queue.update(pending)
     save('pending.json',dict(sorted(queue.items())))

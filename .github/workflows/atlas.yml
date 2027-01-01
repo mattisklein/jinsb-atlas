@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['intake.json', 'de.json', 'sources.txt', 'sync.py', 'discover.py', '.github/workflows/atlas.yml']
+    paths: ['intake.json', 'de.json', 'english.json', 'sections.json', 'sources.txt', 'sync.py', 'discover.py', '.github/workflows/atlas.yml']
 permissions:
   contents: write
 concurrency:

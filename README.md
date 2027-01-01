@@ -12,6 +12,10 @@ https://raw.githubusercontent.com/mattisklein/jinsb-atlas/main/repo.json
 
 [Versionscheck für JinSB](https://mattisklein.github.io/jinsb-atlas/) · [Angebundene Kataloge](sources.txt) · [Weitere Pakete direkt aus ihren Quellen](DIREKT.md) · [Letzte Synchronisierungen](../../actions/workflows/atlas.yml)
 
+## Namen und Kategorien
+
+Atlas verwendet englische Paketnamen und [englische Kategorien](sections.json). Die Beschreibungen bleiben deutsch. Gibt es einen englischen Originalnamen, hat er Vorrang. Für Pakete ohne belegbaren englischen Titel verwendet Atlas einen kurzen englischen Anzeigenamen. Die Zuordnung erfolgt über die Paket-ID und bleibt beim Aktualisieren erhalten.
+
 ## Welche Variante passt?
 
 Suche nach dem Namen oder der Funktion. Die deutschen Kurztexte nennen bei ähnlichen Tweaks die Zahl und Beispiele für Alternativen. Bei AppData unterscheiden sich etwa die Aktionen für den Cache, den Datenordner und die App-Kennzeichen. Mehrere Varianten können sich gegenseitig stören. Teste zunächst eine.
@@ -21,7 +25,7 @@ Die Ähnlichkeit wird aus Paketnamen, Kennungen, Ziel-Apps und Beschreibungen ge
 ## Aktualisierungen
 
 - GitHub Actions fragt die aktiven Anbieter planmäßig alle fünf Minuten ab. GitHub kann Läufe und öffentliche Dateien verzögert bereitstellen. Auf dem Gerät gelten die Aktualisierungsregeln von JinSB.
-- Alle sechs Stunden kommen die weiteren Quellen und eine GitHub-Suche hinzu. [Neue Kandidaten](pending.json) erhalten vor Aufnahme einen deutschen Funktionstext. Neue Quellen und Beschreibungen in [intake.json](intake.json) lösen einen vollständigen Abgleich aus.
+- Alle sechs Stunden kommen die weiteren Quellen und eine GitHub-Suche hinzu. [Neue Kandidaten](pending.json) erhalten vor Aufnahme einen englischen Namen, eine Kategorie und einen deutschen Funktionstext. Neue Quellen und Beschreibungen in [intake.json](intake.json) lösen einen vollständigen Abgleich aus.
 - [history.json](history.json) führt neue Paket-IDs und erstmals verwendete Kataloge nach dem ersten Aufbau auf. Versionswechsel erzeugen keinen Neuzugang.
 - Pakete mit demselben Versionsstand werden nicht unbemerkt ausgetauscht. Ein Update mit geändertem App-Ziel oder anderer Geräteklasse wird zurückgehalten. Bei einem Ausfall bleibt der bisherige Eintrag erhalten. Ein erfolgreich geladener Katalog kann ein Paket zurückziehen.
 
@@ -34,6 +38,8 @@ JinSB lädt Originaldateien und verfügbare Icons direkt vom jeweiligen Anbieter
 Kataloge, die den Code nur im Index enthalten, haben keine separat verlinkbare Datei. Eine Auswahl ist mit deutscher Erklärung im [Direktverzeichnis](DIREKT.md) aufgeführt. Nicht aufgenommen werden unter anderem defekte Downloads, zurückgezogene Versionen, reine Diagnosepakete und Pakete mit problematischen Eingriffen.
 
 ## Pflege
+
+Die redaktionellen Zuordnungen stehen in [english.json](english.json). Für eine neue ID enthält [intake.json](intake.json) unter `english` ein Paar aus englischem Titel und Kategorie und unter `de` den deutschen Text. Solange eine der Angaben fehlt, bleibt der Eintrag in der Warteliste. Die Katalogansicht übernimmt die Bezeichnungen auch für ähnliche Pakete und die Liste der Neuzugänge.
 
 Python 3.11 oder neuer genügt. Die Tests laufen mit `python3 -m unittest`. Der reguläre Abgleich verwendet `python3 sync.py`, der vollständige Abgleich `python3 sync.py --full --discover`. Die Tests prüfen unter anderem den Schutz der Paketzuordnung, Versionswechsel, die URL-Regeln und die Trennung von Neuzugängen und Updates.
 

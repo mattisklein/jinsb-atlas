@@ -6,7 +6,7 @@ Diese Quellen enthalten den Programmcode direkt im Katalog. Für die hier aufgef
 
 **So fügst du eine Quelle hinzu**
 
-Halte den Namen der Quelle gedrückt, kopiere den Link und füge ihn in JinSB unter **Sources → +** ein. Suche dort nach dem angezeigten Paketnamen.
+Halte den Namen der Quelle gedrückt, kopiere den Link und füge ihn in JinSB unter **Sources → +** ein. Die Paketnamen stehen hier auf Englisch. Bei übersetzten Namen findest du das Paket in JinSB über die angegebene Paket-ID.
 
 JinSB lädt den vollständigen Katalog. Er kann weitere Pakete enthalten und sich nachträglich ändern. Die Beschreibungen beruhen auf Anbieterangaben. Sicherheit und Kompatibilität der Pakete wurden hier nicht getestet.
 
@@ -26,12 +26,12 @@ JinSB lädt den vollständigen Katalog. Er kann weitere Pakete enthalten und sic
 
 | Paket und Version | Funktion |
 | --- | --- |
-| **Неоновая рамка** 1.0 | Legt einen leuchtenden Farbrahmen um den Homescreen. |
-| **Подсветка Dynamic Island** 1.0 | Umrandet die Dynamic Island mit einem Lichtschein in der Farbe des Rahmens. |
-| **Анимация свайпа** 2.3 | Lässt App-Symbole beim Seitenwechsel mit der Wischbewegung spiralförmig aus einem Ring erscheinen. |
-| **Приветствие** 2.5 | Zeigt eine Begrüßungskarte mit optionaler Akkuanzeige. |
+| **Neon Frame** 1.0<br>`com.lober.frame` | Legt einen leuchtenden Farbrahmen um den Homescreen. |
+| **Dynamic Island Glow** 1.0<br>`com.lober.islandglow` | Umrandet die Dynamic Island mit einem Lichtschein in der Farbe des Rahmens. |
+| **Swipe Animation** 2.3<br>`com.lober.swipeanim` | Lässt App-Symbole beim Seitenwechsel mit der Wischbewegung spiralförmig aus einem Ring erscheinen. |
+| **Greeting** 2.5<br>`com.lober.greeting` | Zeigt eine Begrüßungskarte mit optionaler Akkuanzeige. |
 | **Duo Battery — Status Capsule** 2.1.0 | Kombiniert Akkufüllstand, Prozentzahl und WLAN in einem Feld rechts in der Statusleiste. |
-| **DuoBar — Индикатор батареи** 1.3.0 | Entfernt übrig gebliebene Anzeigen einer früheren DuoBar aus Statusleiste und Dynamic Island. |
+| **DuoBar — Battery Indicator** 1.3.0<br>`com.duohome.duobar` | Entfernt übrig gebliebene Anzeigen einer früheren DuoBar aus Statusleiste und Dynamic Island. |
 | **AniTime Duo** 0.3.0 | Ersetzt die Ziffern der Sperrbildschirmuhr durch animierte Anime-Figuren. |
 | **RoundIcons** 1.0.0 | Rundet App-Symbole auf dem Homescreen mit einstellbarem Radius ab. |
 | **AnimeIcons** 1.7.0 | Ersetzt die Bilder der App-Symbole durch Anime-Motive. |
@@ -49,8 +49,8 @@ JinSB lädt den vollständigen Katalog. Er kann weitere Pakete enthalten und sic
 
 | Paket und Version | Funktion |
 | --- | --- |
-| **CameraClick 修复版** 1.3.6 | Belegt einfache, doppelte, dreifache und lange Druckgesten auf der Kamerataste mit eigenen Aktionen. |
-| **MilkyWay 优化** 1.0.3 | Passt MilkyWay-Fenster dem Querformat an und lässt sie am Bildschirmrand verstauen. |
+| **CameraClick Fix** 1.3.6<br>`com.xiaofan.cameraclickfix` | Belegt einfache, doppelte, dreifache und lange Druckgesten auf der Kamerataste mit eigenen Aktionen. |
+| **MilkyWay Enhancements** 1.0.3<br>`com.xiaofan.milkywayplus` | Passt MilkyWay-Fenster dem Querformat an und lässt sie am Bildschirmrand verstauen. |
 
 ### [jeremy516](https://raw.githubusercontent.com/jeremy516/jinsb-tweaks/claude/quirky-ptolemy-fdztvs/repo.json)
 
@@ -78,13 +78,13 @@ JinSB lädt den vollständigen Katalog. Er kann weitere Pakete enthalten und sic
 
 | Originalquelle | Paket und Version | Funktion |
 | --- | --- | --- |
-| [i0czf](https://i0czf.github.io/jinsb-themesplus/repo.json) | **全透立体遮罩增强** 1.0.3 | Legt einen Glaseffekt und einstellbare Schatten über App-Symbole. |
+| [i0czf](https://i0czf.github.io/jinsb-themesplus/repo.json) | **Glass Icon Overlay** 1.0.3<br>`com.i0czf.themesplus` | Legt einen Glaseffekt und einstellbare Schatten über App-Symbole. |
 | [YV5B0 Repo](https://raw.githubusercontent.com/DamiienL/YV5B0Repo/main/repo.json) | **ColorBattery** 1.0 | Zeigt den Akkustand über 50 % grün, zwischen 21 und 50 % orange und bis 20 % rot an. |
 | [GwangZit](https://raw.githubusercontent.com/GwangZit/jinsb/main/repo.json) | **PullOver X** 0.3 | Öffnet per Tipp auf einen seitlichen Griff eine bevorzugte App. |
-| [Lambert811207](https://raw.githubusercontent.com/Lambert811207/jinsb-source/main/repo.json) | **双卡胶囊 · VPN + 5Gᴬ 测试版** 1.2.4-zh6.net2 | Färbt bei zwei SIM-Karten den Akkuring nach Ladezustand und markiert eine VPN-Verbindung in Grün. Laut Anbieter am Gerät ungetestet. |
+| [Lambert811207](https://raw.githubusercontent.com/Lambert811207/jinsb-source/main/repo.json) | **Dual SIM Capsule — VPN & 5G-A Test Build** 1.2.4-zh6.net2<br>`local.duobar.capsule.dualsim.net` | Färbt bei zwei SIM-Karten den Akkuring nach Ladezustand und markiert eine VPN-Verbindung in Grün. Laut Anbieter am Gerät ungetestet. |
 | [Rok574](https://raw.githubusercontent.com/Rok574/snowboard-jinsb/main/repo.json) | **iOS 18 Animations** 4.0 | Ändert die Animationen für Apps, Ordner, Entsperren und App-Wechsel. |
 | [F1Z](https://raw.githubusercontent.com/Xiemu129/jinsb-test/main/repo.json) | **LyricIsland** 0.2.2 | Zeigt bei der Wiedergabe den Untertitel des Mediums unter dem Cover in der Dynamic Island. |
-| [jiangnan1314](https://raw.githubusercontent.com/jiangnan1314/jinsb-floatwindow/main/repo.json) | **小窗 Pro** 2.9.1 | Zeigt Apps in schwebenden Fenstern ohne das eingebaute MilkyWay. |
+| [jiangnan1314](https://raw.githubusercontent.com/jiangnan1314/jinsb-floatwindow/main/repo.json) | **Floating Window Pro** 2.9.1<br>`com.johnherry.floatwindow` | Zeigt Apps in schwebenden Fenstern ohne das eingebaute MilkyWay. |
 | [michaljedrr](https://raw.githubusercontent.com/michaljedrr/SBRepo/main/stable.json) | **GradientBar** 1.0.29 | Färbt die Symbole für Akku, WLAN und Mobilfunkempfang. Für Geräte außer dem iPhone Duo. |
 | [moploe](https://raw.githubusercontent.com/moploe/FloatCorner-jinsb/main/repo.json) | **FloatCorner** 0.2.2 | Ein Wisch vom Home-Balken nach rechts oben verkleinert die App zu einem MilkyWay-Fenster. Experimentell, laut Anbieter am Gerät ungetestet. |
 | [Tuất Tweaks](https://raw.githubusercontent.com/naq209/jinsb-tweaks/main/repo.json) | **BadgeFix** 0.1 | Korrigiert übergroße rote App-Plaketten nach dem Ausschalten von „Nicht stören“. Für Geräte außer dem iPhone Duo. |
