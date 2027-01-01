@@ -977,6 +977,16 @@
       "origin": "https://vityaig1.github.io/VityaRepo/repo/repo.json",
       "version": "1.0",
       "sha256": "a060e7753706e7ee07f5bf19c9d0f7f4841b122081310641f751b7c3cc6c7b30"
+    },
+    "com.port.iconround": {
+      "origin": "https://raw.githubusercontent.com/stephendaddario/jinsb-tweaks/main/repo.json",
+      "version": "1.2",
+      "sha256": "0df9bb89e33f9a90415f6c422fb39c0564cd6ae12d0e2279b1a6c2c5a54f7d25"
+    },
+    "com.alaaya.switcherstyle": {
+      "origin": "https://raw.githubusercontent.com/Alaaaya/jinsb/add-dockmotion/hosted-source-alaa15/repo.json",
+      "version": "1.3",
+      "sha256": "92d3935043957bc1a146027e17ecb32109ddbd24448309d2e22c8c022077c25d"
     }
   }
 }

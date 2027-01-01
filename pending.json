@@ -1,20 +1,758 @@
 {
-  "com.leguan.jinsb.clipbubble": {
-    "origin": "https://raw.githubusercontent.com/Ryderwe/leguan-jinsb-repo/main/public/repo.json",
-    "name": "悬浮剪贴板历史 · ClipBubble",
-    "section": "08 效率与手势",
-    "summary": "轻量侧边悬浮剪贴板抽屉！自动记录最近复制的 20 条文本（低开销 changeCount 轮询），点击任意条目即可一键重新复制回剪贴板，支持清空与持久化。"
+  "aoiw.sstest": {
+    "origin": "https://raw.githubusercontent.com/Fengpooiiiu/aoiw-jinsb-source/main/repo.json",
+    "name": "截屏测速",
+    "section": "System",
+    "summary": "测 jinsb 截屏接口在和平精英里最快能多快（注入后第 6/30 秒自动跑，结果写日志 SSTest 行）"
   },
-  "com.leguan.jinsb.islandlyrics": {
-    "origin": "https://raw.githubusercontent.com/Ryderwe/leguan-jinsb-repo/main/public/repo.json",
-    "name": "灵动岛滚动歌词条 · IslandLyrics",
-    "section": "08 效率与手势",
-    "summary": "顶部黑色药丸灵动岛歌词条！复用 QQ 音乐 / 网易云 / 酷狗三平台歌词源，平时静静显示当前同步歌词，点击药丸展开上一首 / 播放暂停 / 下一首控制条。"
+  "com.alaaya.arabize.instagram": {
+    "origin": "https://raw.githubusercontent.com/Alaaaya/jinsb/add-dockmotion/hosted-source-alaa15/repo.json",
+    "name": "Arabize - Instagram",
+    "section": "Apps",
+    "summary": "Arabic UI for Instagram, installed from jinsb's Apps tab (JS only). Stage 1 records the app's UI strings (never posts, comments, DMs, stories or names) and sends them; stage 2 swaps them to Arabic from the dictionary. · واجهة إنستغرام بالعربي من تبويب Apps في jinsb (سكربت JS فقط). المرحلة 1 تسجّل نصوص الواجهة (أبداً المنشورات والتعليقات والرسائل والقصص والأسماء) وترسلها؛ المرحلة 2 تبدّلها للعربي من القاموس."
   },
-  "com.leguan.jinsb.touchripple": {
-    "origin": "https://raw.githubusercontent.com/Ryderwe/leguan-jinsb-repo/main/public/repo.json",
-    "name": "全局触控涟漪 · TouchRipple",
-    "section": "08 效率与手势",
-    "summary": "轻量酷炫的全局点击涟漪光环特效！使用被动点击监听 + 复用光环池（不拦截任何滑动与点击、零滚动开销），支持 5 种配色、尺寸、时长与透明度自定义。"
+  "com.alaaya.craneliteplus": {
+    "origin": "https://raw.githubusercontent.com/Alaaaya/jinsb/add-dockmotion/hosted-source-alaa15/repo.json",
+    "name": "CraneLite+",
+    "section": "Utilities",
+    "summary": "Multiple local data containers per app, plus a 4-digit PIN lock per container, rename, a default container per app, haptic quick-switch items and per-container backups. Based on CraneLite 1.0.13 by ZYN (NightVibes33 — github.com/NightVibes33/jinsb), thank you! · عدة كونتينرات لكل تطبيق + قفل PIN لكل كونتينر وتسمية + كونتينر افتراضي + قائمة سريعة بالـ haptic + نسخ احتياطية. مبني على CraneLite 1.0.13 من ZYN (NightVibes"
+  },
+  "com.baoalvinichi.pulloverpro": {
+    "origin": "https://raw.githubusercontent.com/baoalvinichi-byte/jinsb-vi/main/repo.json",
+    "name": "PullOver Pro Bảo Alvinichi",
+    "section": "08 Tiện ích và cử chỉ",
+    "summary": "Giữ và kéo để xếp ứng dụng. Tay nắm thu gọn từ 10 × 20 điểm. Lọc tiện ích hệ thống và trượt trang theo ngón tay. Chạm tay nắm để xem ứng dụng đã ghim. Chạm biểu tượng một lần để mở cửa sổ, hai lần để mở toàn màn hình. Chạm + Sửa để chọn ứng dụng, vuốt ngang để chuyển trang. Tắt bản gốc trước khi dùng. Cần giữ JinSB chạy nền. Dựa trên PullOver Pro 1.1.2, GPL-3.0, sửa ngày 02/01/2027."
+  },
+  "com.cla33ic.camerabutton": {
+    "origin": "https://raw.githubusercontent.com/cla33ic/jinsb-tweaks/main/public/repo.json",
+    "name": "CameraButton",
+    "section": "Buttons",
+    "summary": "Choose what happens when you press Camera Control once or twice, such as turning on the flashlight, opening an app, or running a shortcut. Only for iPhones with Camera Control."
+  },
+  "com.diditweaks.alarmalpha": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "AlarmAlpha",
+    "section": "Status Bar",
+    "summary": "Changes the opacity of the alarm icon."
+  },
+  "com.diditweaks.alwaysshowhomebar": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "AlwaysShowHomeBar",
+    "section": "Home Screen",
+    "summary": "Always shows the home indicator."
+  },
+  "com.diditweaks.autohidehomebar": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "AutoHideHomeBar",
+    "section": "Home Screen",
+    "summary": "Automatically hides the home indicator."
+  },
+  "com.diditweaks.badgealpha": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "BadgeAlpha",
+    "section": "Home Screen",
+    "summary": "Changes the opacity of icon badges."
+  },
+  "com.diditweaks.badgeglow": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "BadgeGlow",
+    "section": "Fun",
+    "summary": "Adds a glow overlay to badges."
+  },
+  "com.diditweaks.badgescale": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "BadgeScale",
+    "section": "Home Screen",
+    "summary": "Scales the size of icon badges."
+  },
+  "com.diditweaks.badgetint": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "BadgeTint",
+    "section": "Home Screen",
+    "summary": "Tints icon badges with a chosen color."
+  },
+  "com.diditweaks.batteryalpha": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "BatteryAlpha",
+    "section": "Status Bar",
+    "summary": "Changes the opacity of the battery icon."
+  },
+  "com.diditweaks.batteryscale": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "BatteryScale",
+    "section": "Status Bar",
+    "summary": "Scales the battery icon."
+  },
+  "com.diditweaks.batterytint": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "BatteryTint",
+    "section": "Status Bar",
+    "summary": "Tints the battery icon with a color."
+  },
+  "com.diditweaks.bluetoothalpha": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "BluetoothAlpha",
+    "section": "Status Bar",
+    "summary": "Changes the opacity of the Bluetooth icon."
+  },
+  "com.diditweaks.carrieralpha": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "CarrierAlpha",
+    "section": "Status Bar",
+    "summary": "Changes the opacity of the carrier name."
+  },
+  "com.diditweaks.ccalpha": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "CCAlpha",
+    "section": "Control Center",
+    "summary": "Changes the opacity of Control Center."
+  },
+  "com.diditweaks.ccbackgroundtint": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "CCBackgroundTint",
+    "section": "Control Center",
+    "summary": "Tints the Control Center background."
+  },
+  "com.diditweaks.ccbluralpha": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "CCBlurAlpha",
+    "section": "Control Center",
+    "summary": "Changes the opacity of the Control Center background."
+  },
+  "com.diditweaks.cccornerradius": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "CCCornerRadius",
+    "section": "Control Center",
+    "summary": "Rounds the corners of Control Center modules."
+  },
+  "com.diditweaks.cciconalpha": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "CCIconAlpha",
+    "section": "Control Center",
+    "summary": "Changes the opacity of Control Center icons."
+  },
+  "com.diditweaks.cciconscale": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "CCIconScale",
+    "section": "Control Center",
+    "summary": "Scales the icons in Control Center."
+  },
+  "com.diditweaks.ccmodulealpha": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "CCModuleAlpha",
+    "section": "Control Center",
+    "summary": "Changes the opacity of Control Center modules."
+  },
+  "com.diditweaks.ccmodulecornerradius": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "CCModuleCornerRadius",
+    "section": "Control Center",
+    "summary": "Rounds the corners of Control Center modules."
+  },
+  "com.diditweaks.ccoffsety": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "CCOffsetY",
+    "section": "Control Center",
+    "summary": "Shifts Control Center vertically."
+  },
+  "com.diditweaks.ccscale": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "CCScale",
+    "section": "Control Center",
+    "summary": "Scales Control Center modules."
+  },
+  "com.diditweaks.clockscale": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "ClockScale",
+    "section": "Status Bar",
+    "summary": "Scales the status bar clock text."
+  },
+  "com.diditweaks.coversheetalpha": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "CoverSheetAlpha",
+    "section": "Lock Screen",
+    "summary": "Changes the opacity of the cover sheet."
+  },
+  "com.diditweaks.coversheetcornerradius": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "CoverSheetCornerRadius",
+    "section": "Lock Screen",
+    "summary": "Rounds the corners of the cover sheet."
+  },
+  "com.diditweaks.coversheettint": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "CoverSheetTint",
+    "section": "Lock Screen",
+    "summary": "Tints the cover sheet."
+  },
+  "com.diditweaks.deckswitcheralpha": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "DeckSwitcherAlpha",
+    "section": "App Switcher",
+    "summary": "Changes the opacity of the deck switcher."
+  },
+  "com.diditweaks.dockalpha": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "DockAlpha",
+    "section": "Home Screen",
+    "summary": "Changes the opacity of the dock."
+  },
+  "com.diditweaks.dockcornerradius": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "DockCornerRadius",
+    "section": "Home Screen",
+    "summary": "Rounds the corners of the dock."
+  },
+  "com.diditweaks.dockglow": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "DockGlow",
+    "section": "Fun",
+    "summary": "Adds a glow overlay to the dock."
+  },
+  "com.diditweaks.dockoffsety": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "DockOffsetY",
+    "section": "Home Screen",
+    "summary": "Shifts the dock vertically."
+  },
+  "com.diditweaks.docktint": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "DockTint",
+    "section": "Home Screen",
+    "summary": "Tints the dock with a chosen color."
+  },
+  "com.diditweaks.fluidswitcheralpha": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "FluidSwitcherAlpha",
+    "section": "App Switcher",
+    "summary": "Changes the opacity of the fluid switcher."
+  },
+  "com.diditweaks.folderalpha": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "FolderAlpha",
+    "section": "Home Screen",
+    "summary": "Changes the opacity of folder backgrounds."
+  },
+  "com.diditweaks.foldercornerradius": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "FolderCornerRadius",
+    "section": "Home Screen",
+    "summary": "Rounds the corners of folders."
+  },
+  "com.diditweaks.folderglow": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "FolderGlow",
+    "section": "Fun",
+    "summary": "Adds a glow overlay to folders."
+  },
+  "com.diditweaks.foldertint": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "FolderTint",
+    "section": "Home Screen",
+    "summary": "Tints folders with a chosen color."
+  },
+  "com.diditweaks.homeindicatoralpha": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "HomeIndicatorAlpha",
+    "section": "Home Screen",
+    "summary": "Changes the opacity of the home indicator."
+  },
+  "com.diditweaks.homeindicatorlockalpha": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "HomeIndicatorLockAlpha",
+    "section": "Lock Screen",
+    "summary": "Changes the opacity of the lock screen home indicator."
+  },
+  "com.diditweaks.homeindicatoroffsety": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "HomeIndicatorOffsetY",
+    "section": "Home Screen",
+    "summary": "Shifts the home indicator vertically."
+  },
+  "com.diditweaks.homeindicatorwidth": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "HomeIndicatorWidth",
+    "section": "Home Screen",
+    "summary": "Changes the width of the home indicator."
+  },
+  "com.diditweaks.homescreenblur": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "HomeScreenBlur",
+    "section": "Home Screen",
+    "summary": "Blurs the home screen wallpaper when opening folders or apps."
+  },
+  "com.diditweaks.homescreendim": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "HomeScreenDim",
+    "section": "Home Screen",
+    "summary": "Dims the home screen background."
+  },
+  "com.diditweaks.homescreentint": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "HomeScreenTint",
+    "section": "Fun",
+    "summary": "Tints the home screen with a color."
+  },
+  "com.diditweaks.iconcontainerscale": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "IconContainerScale",
+    "section": "Home Screen",
+    "summary": "Scales the icon container view."
+  },
+  "com.diditweaks.iconcornerradius": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "IconCornerRadius",
+    "section": "Home Screen",
+    "summary": "Rounds the corners of home screen icons."
+  },
+  "com.diditweaks.iconglow": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "IconGlow",
+    "section": "Fun",
+    "summary": "Adds a glow overlay to icons."
+  },
+  "com.diditweaks.iconlabelalpha": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "IconLabelAlpha",
+    "section": "Home Screen",
+    "summary": "Changes the opacity of icon labels."
+  },
+  "com.diditweaks.iconlabelscale": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "IconLabelScale",
+    "section": "Home Screen",
+    "summary": "Scales the size of home screen icon labels."
+  },
+  "com.diditweaks.iconoffsetx": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "IconOffsetX",
+    "section": "Home Screen",
+    "summary": "Shifts home screen icons horizontally."
+  },
+  "com.diditweaks.iconscale": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "IconScale",
+    "section": "Home Screen",
+    "summary": "Scales home screen icons to a custom size."
+  },
+  "com.diditweaks.locationalpha": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "LocationAlpha",
+    "section": "Status Bar",
+    "summary": "Changes the opacity of the location arrow."
+  },
+  "com.diditweaks.lockcamerahide": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "LockCameraHide",
+    "section": "Lock Screen",
+    "summary": "Hides the lock screen camera shortcut."
+  },
+  "com.diditweaks.lockclockalpha": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "LockClockAlpha",
+    "section": "Lock Screen",
+    "summary": "Changes the opacity of the lock screen clock."
+  },
+  "com.diditweaks.lockclockscale": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "LockClockScale",
+    "section": "Lock Screen",
+    "summary": "Scales the lock screen clock."
+  },
+  "com.diditweaks.lockclocktint": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "LockClockTint",
+    "section": "Lock Screen",
+    "summary": "Tints the lock screen clock with a color."
+  },
+  "com.diditweaks.lockdatealpha": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "LockDateAlpha",
+    "section": "Lock Screen",
+    "summary": "Changes the opacity of the lock screen date."
+  },
+  "com.diditweaks.lockflashlighthide": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "LockFlashlightHide",
+    "section": "Lock Screen",
+    "summary": "Hides the lock screen flashlight shortcut."
+  },
+  "com.diditweaks.lockhomebarauto": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "LockHomeBarAuto",
+    "section": "Lock Screen",
+    "summary": "Auto-hides the home indicator on the lock screen."
+  },
+  "com.diditweaks.lockmediaoffsety": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "LockMediaOffsetY",
+    "section": "Lock Screen",
+    "summary": "Shifts lock screen media controls vertically."
+  },
+  "com.diditweaks.lockscreenblur": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "LockScreenBlur",
+    "section": "Lock Screen",
+    "summary": "Blurs the lock screen background."
+  },
+  "com.diditweaks.lockscreenglow": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "LockScreenGlow",
+    "section": "Fun",
+    "summary": "Adds a glow overlay to the lock screen."
+  },
+  "com.diditweaks.lockscreentint": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "LockScreenTint",
+    "section": "Lock Screen",
+    "summary": "Tints the lock screen background."
+  },
+  "com.diditweaks.lockstatusbaralpha": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "LockStatusBarAlpha",
+    "section": "Lock Screen",
+    "summary": "Changes the opacity of the lock screen status bar."
+  },
+  "com.diditweaks.mediacontrolsalpha": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "MediaControlsAlpha",
+    "section": "Lock Screen",
+    "summary": "Changes the opacity of lock screen media controls."
+  },
+  "com.diditweaks.nograbber": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "NoGrabber",
+    "section": "Home Screen",
+    "summary": "Hides the folder grabber."
+  },
+  "com.diditweaks.nohomebar": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "NoHomeBar",
+    "section": "Home Screen",
+    "summary": "Disables the home indicator entirely."
+  },
+  "com.diditweaks.nopagedots": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "NoPageDots",
+    "section": "Home Screen",
+    "summary": "Hides page dots on the home screen."
+  },
+  "com.diditweaks.notificationalpha": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "NotificationAlpha",
+    "section": "Lock Screen",
+    "summary": "Changes the opacity of notification banners."
+  },
+  "com.diditweaks.notificationoffsety": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "NotificationOffsetY",
+    "section": "Lock Screen",
+    "summary": "Shifts notification banners vertically."
+  },
+  "com.diditweaks.pagedotsalpha": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "PageDotsAlpha",
+    "section": "Home Screen",
+    "summary": "Changes the opacity of page dots."
+  },
+  "com.diditweaks.passcodealpha": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "PasscodeAlpha",
+    "section": "Lock Screen",
+    "summary": "Changes the opacity of the passcode view."
+  },
+  "com.diditweaks.passcodebuttonalpha": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "PasscodeButtonAlpha",
+    "section": "System",
+    "summary": "Changes the opacity of passcode buttons."
+  },
+  "com.diditweaks.passcodebuttonscale": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "PasscodeButtonScale",
+    "section": "System",
+    "summary": "Scales passcode buttons."
+  },
+  "com.diditweaks.passcodescale": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "PasscodeScale",
+    "section": "Lock Screen",
+    "summary": "Scales the passcode keypad."
+  },
+  "com.diditweaks.passcodetint": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "PasscodeTint",
+    "section": "Lock Screen",
+    "summary": "Tints the passcode view."
+  },
+  "com.diditweaks.powerdownalpha": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "PowerDownAlpha",
+    "section": "System",
+    "summary": "Changes the opacity of the power down view."
+  },
+  "com.diditweaks.reduceblur": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "ReduceBlur",
+    "section": "Device Optimization",
+    "summary": "Reduces blur effects across SpringBoard."
+  },
+  "com.diditweaks.reducetransparency": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "ReduceTransparency",
+    "section": "Device Optimization",
+    "summary": "Reduces transparency across SpringBoard."
+  },
+  "com.diditweaks.searchpillalpha": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "SearchPillAlpha",
+    "section": "Home Screen",
+    "summary": "Changes the opacity of the search pill."
+  },
+  "com.diditweaks.signalalpha": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "SignalAlpha",
+    "section": "Status Bar",
+    "summary": "Changes the opacity of the signal bars."
+  },
+  "com.diditweaks.sirisuggestionalpha": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "SiriSuggestionAlpha",
+    "section": "System",
+    "summary": "Changes the opacity of Siri suggestions."
+  },
+  "com.diditweaks.spotlightalpha": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "SpotlightAlpha",
+    "section": "System",
+    "summary": "Changes the opacity of Spotlight."
+  },
+  "com.diditweaks.spotlightscale": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "SpotlightScale",
+    "section": "System",
+    "summary": "Scales the Spotlight interface."
+  },
+  "com.diditweaks.statusbaralpha": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "StatusBarAlpha",
+    "section": "Status Bar",
+    "summary": "Changes the opacity of the status bar."
+  },
+  "com.diditweaks.statusbarglow": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "StatusBarGlow",
+    "section": "Fun",
+    "summary": "Adds a glow overlay to the status bar."
+  },
+  "com.diditweaks.statusbaroffsety": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "StatusBarOffsetY",
+    "section": "Status Bar",
+    "summary": "Shifts the status bar vertically."
+  },
+  "com.diditweaks.statusbarscale": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "StatusBarScale",
+    "section": "Status Bar",
+    "summary": "Scales the status bar content."
+  },
+  "com.diditweaks.statusbartint": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "StatusBarTint",
+    "section": "Status Bar",
+    "summary": "Tints the status bar with a color."
+  },
+  "com.diditweaks.switcheralpha": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "SwitcherAlpha",
+    "section": "App Switcher",
+    "summary": "Changes the opacity of the app switcher."
+  },
+  "com.diditweaks.switcherbackgroundalpha": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "SwitcherBackgroundAlpha",
+    "section": "App Switcher",
+    "summary": "Changes the opacity of the switcher background."
+  },
+  "com.diditweaks.switcherbackgroundtint": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "SwitcherBackgroundTint",
+    "section": "App Switcher",
+    "summary": "Tints the switcher background."
+  },
+  "com.diditweaks.switchercornerradius": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "SwitcherCornerRadius",
+    "section": "App Switcher",
+    "summary": "Rounds the corners of app cards."
+  },
+  "com.diditweaks.switchercornertint": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "SwitcherCornerTint",
+    "section": "App Switcher",
+    "summary": "Tints the corners of app cards."
+  },
+  "com.diditweaks.switcherhomebarauto": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "SwitcherHomeBarAuto",
+    "section": "App Switcher",
+    "summary": "Auto-hides the home indicator in the switcher."
+  },
+  "com.diditweaks.switchericonalpha": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "SwitcherIconAlpha",
+    "section": "App Switcher",
+    "summary": "Changes the opacity of icons in the switcher."
+  },
+  "com.diditweaks.switchericonscale": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "SwitcherIconScale",
+    "section": "App Switcher",
+    "summary": "Scales icons in the app switcher."
+  },
+  "com.diditweaks.switcheroffsety": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "SwitcherOffsetY",
+    "section": "App Switcher",
+    "summary": "Shifts the app switcher vertically."
+  },
+  "com.diditweaks.switcherscale": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "SwitcherScale",
+    "section": "App Switcher",
+    "summary": "Scales app cards in the switcher."
+  },
+  "com.diditweaks.switchertint": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "SwitcherTint",
+    "section": "App Switcher",
+    "summary": "Tints the app switcher with a color."
+  },
+  "com.diditweaks.timealpha": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "TimeAlpha",
+    "section": "Status Bar",
+    "summary": "Changes the opacity of the status bar time."
+  },
+  "com.diditweaks.todayviewalpha": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "TodayViewAlpha",
+    "section": "System",
+    "summary": "Changes the opacity of the Today view."
+  },
+  "com.diditweaks.todayviewcornerradius": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "TodayViewCornerRadius",
+    "section": "System",
+    "summary": "Rounds the corners of the Today view."
+  },
+  "com.diditweaks.todayviewscale": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "TodayViewScale",
+    "section": "System",
+    "summary": "Scales the Today view."
+  },
+  "com.diditweaks.todayviewtint": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "TodayViewTint",
+    "section": "System",
+    "summary": "Tints the Today view with a color."
+  },
+  "com.diditweaks.volumehudalpha": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "VolumeHUDAlpha",
+    "section": "System",
+    "summary": "Changes the opacity of the volume HUD."
+  },
+  "com.diditweaks.volumehudscale": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "VolumeHUDScale",
+    "section": "System",
+    "summary": "Scales the volume HUD."
+  },
+  "com.diditweaks.vpnalpha": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "VPNAlpha",
+    "section": "Status Bar",
+    "summary": "Changes the opacity of the VPN icon."
+  },
+  "com.diditweaks.widgetalpha": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "WidgetAlpha",
+    "section": "Home Screen",
+    "summary": "Changes the opacity of widgets."
+  },
+  "com.diditweaks.widgetcornerradius": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "WidgetCornerRadius",
+    "section": "Home Screen",
+    "summary": "Rounds the corners of widgets."
+  },
+  "com.diditweaks.widgetoffsety": {
+    "origin": "https://raw.githubusercontent.com/lazyappletoaster/diditweaks/freebuff/8b68d5a386c14bff4e89f1f3/repo.json",
+    "name": "WidgetOffsetY",
+    "section": "Home Screen",
+    "summary": "Shifts widgets vertically."
+  },
+  "com.fluxxis.hidetelegramplaque": {
+    "origin": "https://fluxxis.github.io/jinsb-pixelpet/repo.json",
+    "name": "Hide Telegram Plaque",
+    "section": "Apps",
+    "summary": "Hides the Telegram plaque at the top of the screen. In jinsb open Apps, choose Telegram and tap Inject."
+  },
+  "com.fluxxis.qennntwindows": {
+    "origin": "https://fluxxis.github.io/jinsb-pixelpet/repo.json",
+    "name": "Qennnt Windows",
+    "section": "SpringBoard",
+    "summary": "Open the app switcher, hold an app card, and that app opens in a small floating window."
+  },
+  "com.jinsb.carrieroverride": {
+    "origin": "https://jinsb.killed.wtf/repo.json",
+    "name": "Carrier Override",
+    "section": "Status Bar",
+    "summary": "Change the primary and secondary SIM names live, or persist the names through StatusBarOverrides.archive when the app API is available."
+  },
+  "com.jxyytf.shortlook": {
+    "origin": "https://vladekbrov.github.io/shef-source/repo.json",
+    "name": "ShortLook Reborn",
+    "section": "Экран блокировки",
+    "summary": "Уведомления подсвечивают экран блокировки, как на Apple Watch: большой значок или фотографию отправителя, имя и свечение цветов приложения."
+  },
+  "com.vityaig1.backdrop": {
+    "origin": "https://vityaig1.github.io/VityaRepo/repo/repo.json",
+    "name": "Backdrop",
+    "section": "Gestures",
+    "summary": "Material edge-swipe back gesture: a glass drop with an arrow follows your finger from the screen edge. Works on the Home Screen and, added to an app from the settings screen, inside that app."
+  },
+  "io.github.mattisklein.breitbild": {
+    "origin": "https://raw.githubusercontent.com/mattisklein/jinsb-source/main/repo.json",
+    "name": "CineShift",
+    "section": "Quiche Browser",
+    "summary": "Öffnet native Vollbildvideos in Quiche direkt im Querformat, auch bei aktiver Ausrichtungssperre. Beim Schließen wechselt Quiche zurück ins Hochformat. Die Sperre im Kontrollzentrum bleibt unverändert."
+  },
+  "io.github.strezzy.drift": {
+    "origin": "https://vladekbrov.github.io/shef-source/repo.json",
+    "name": "Дрифт",
+    "section": "Главный экран",
+    "summary": "Сезонные частицы главного экрана с дополнительными исчезающими значками. Экспериментальный."
+  },
+  "io.github.strezzy.pulse": {
+    "origin": "https://vladekbrov.github.io/shef-source/repo.json",
+    "name": "Пульс",
+    "section": "Интерфейс",
+    "summary": "Пульсирующее свечение цвета приложения и регулируемые отскоки «Резина», «Буксир» или «Мультяшный хаос» для значков уведомлений."
+  },
+  "local.fivecolumns": {
+    "origin": "https://raw.githubusercontent.com/liquid-me/jinsb-repo/main/repo.json",
+    "name": "FiveColumns",
+    "section": "Home Screen",
+    "summary": "Five icons side by side on the Home Screen pages, with rows, icon size, labels and spacing. / Fünf Icons nebeneinander auf den Seiten des Startbildschirms, dazu Zeilen, Icon-Größe, Beschriftungen und Abstände."
+  },
+  "local.fiveicondock": {
+    "origin": "https://raw.githubusercontent.com/liquid-me/jinsb-repo/main/repo.json",
+    "name": "FiveIconDock",
+    "section": "Home Screen",
+    "summary": "Five icons in the Dock, and their size. / Fünf Icons im Dock, dazu ihre Größe."
   }
 }
