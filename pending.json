@@ -695,6 +695,24 @@
     "section": "Home Screen",
     "summary": "Shifts widgets vertically."
   },
+  "com.eilan.iconbreath": {
+    "origin": "https://raw.githubusercontent.com/heyElian/jinsb-source/main/repo.json",
+    "name": "图标呼吸",
+    "section": "主屏幕",
+    "summary": "让主屏幕图标像波浪一样轻轻呼吸，关掉开关就恢复原样。"
+  },
+  "com.fadinglmfao.monochromeplus": {
+    "origin": "https://raw.githubusercontent.com/FadingLmfao/fading-repo-jinsb/main/repo.json",
+    "name": "Monochrome+",
+    "section": "Home Screen",
+    "summary": "Monochrome and custom-tinted app icons, drawn by iOS's own icon system. Test build."
+  },
+  "com.fadinglmfao.showbordersplus": {
+    "origin": "https://raw.githubusercontent.com/FadingLmfao/fading-repo-jinsb/main/repo.json",
+    "name": "Show Borders+",
+    "section": "Home Screen",
+    "summary": "Gives Home Screen app icons a clean outline, like the one Apple's Show Borders setting gives the rest of iOS."
+  },
   "com.fluxxis.hidetelegramplaque": {
     "origin": "https://fluxxis.github.io/jinsb-pixelpet/repo.json",
     "name": "Hide Telegram Plaque",
@@ -707,11 +725,23 @@
     "section": "SpringBoard",
     "summary": "Open the app switcher, hold an app card, and that app opens in a small floating window."
   },
+  "com.hejingang9.wechatlite": {
+    "origin": "https://raw.githubusercontent.com/hejingang9/jinsb-source-zh/main/repo.json",
+    "name": "微信助手 · 微信净化（测试）",
+    "section": "Apps",
+    "summary": "微信广告过滤与界面精简：朋友圈、视频号硬广告、小程序、公众号、搜索推荐及发现页入口。所有开关默认关闭。"
+  },
   "com.jinsb.carrieroverride": {
     "origin": "https://jinsb.killed.wtf/repo.json",
     "name": "Carrier Override",
     "section": "Status Bar",
     "summary": "Change the primary and secondary SIM names live, or persist the names through StatusBarOverrides.archive when the app API is available."
+  },
+  "com.julien.wazehud": {
+    "origin": "https://raw.githubusercontent.com/juliensoenen/jinsb-waze-hud/master/repo.json",
+    "name": "Waze HUD",
+    "section": "Apps",
+    "summary": "Gemiddelde snelheid in trajectcontrole naast Waze's eigen limietbord (ook CarPlay), oplopende waarschuwingspiepjes bij flitsers/politie/trajectcontrole, en flitsers buiten je route."
   },
   "com.jxyytf.shortlook": {
     "origin": "https://vladekbrov.github.io/shef-source/repo.json",
@@ -719,11 +749,137 @@
     "section": "Экран блокировки",
     "summary": "Уведомления подсвечивают экран блокировки, как на Apple Watch: большой значок или фотографию отправителя, имя и свечение цветов приложения."
   },
+  "com.leonardobaptiste.eagledock": {
+    "origin": "https://leonardob8777-bit.github.io/eagle-island-jinsb/repo.json",
+    "name": "Eagle Dock",
+    "section": "Dock",
+    "summary": "Cristal ahumado con luz difusa y un reflejo que cruza por detrás de los iconos. Tres acabados para el Dock del iPhone."
+  },
+  "com.leonardobaptiste.eagleisland": {
+    "origin": "https://leonardob8777-bit.github.io/eagle-island-jinsb/repo.json",
+    "name": "Eagle Island",
+    "section": "Dynamic Island",
+    "summary": "Eagle sincroniza el degradado, la luz y el recorte con la animación de la isla cuando iOS ofrece sus tiempos."
+  },
+  "com.mrmohsen.xgestures": {
+    "origin": "https://raw.githubusercontent.com/mahasenovic/jinsb-mohsen-source/main/repo.json",
+    "name": "XGestures (Mr Mohsen)",
+    "section": "Gestures",
+    "summary": "iPhone X gestures SE 2020. 0.2.7: CC presented after finger lift + cover-sheet dismissed first (video showed CC rising from bottom colliding with notifications); switcher multi-route (coordinator is documented no-op in research, so SBSwitcherController/scene routes + double-press, retried on finger lift). Action emulation only, experimental iOS 27.2.1."
+  },
+  "com.noiconglass.ios27": {
+    "origin": "https://raw.githubusercontent.com/khoilovesyou/noiconglass-jinsb/main/repo.json",
+    "name": "NoIconGlass",
+    "section": "Home Screen",
+    "summary": "Tắt hiệu ứng nổi khối kính (Liquid Glass / Simulated Glass Chiclet), viền phản quang 3D và ánh sáng nghiêng trên icon màn hình chính iOS 27 — cắt viền phần cứng mượt 120Hz không dùng maskView offscreen."
+  },
+  "com.noiconglass.transparentdock": {
+    "origin": "https://raw.githubusercontent.com/khoilovesyou/noiconglass-jinsb/main/repo.json",
+    "name": "TransparentDock",
+    "section": "Dock",
+    "summary": "Làm thanh Dock trong suốt hoàn toàn (hoặc mờ nhẹ tùy chỉnh) trên iOS 27 — hỗ trợ cả iPhone thường, iPhone Duo và iPad mà không làm ẩn icon."
+  },
+  "com.plove.douyinplus": {
+    "origin": "https://raw.githubusercontent.com/Ploveooo/plove-jinsb-source/main/repo.json",
+    "name": "抖音增强",
+    "section": "国产App",
+    "summary": "⚠️实验性，未真机验证，失效请反馈。照越狱版「抖音优化」/ DYYY 的功能用 jinsb JS 重写：倍速、启动广告跳过、福袋自动参与、隐藏右侧按钮、双击防误触，1.2 新增右侧液态玻璃按钮列（接口保存视频/解析音频/保存无水印视频/复制完整文案/音量/亮度，点保存走原生保存+无水印地址改写）；1.1 新增屏蔽更新/青少年弹窗、禁止自动进直播间、隐藏热点/锚点/商品卡片/共创/话题贴纸/头像环等 20+ 项，直播真实人数、评论具体时间、弹幕常显、弹窗自动关闭、底栏液态玻璃透明化。去广告/去水印/最高画质装「抖音去水印精简版」，界面净化装「抖音界面净化」；源里另有「抖音净化DYYY版」「抖音净化全能版」，与本插件 hook 重叠，勿同时全开。福袋自动参与有封号风险，默认关闭。"
+  },
+  "com.plove.douyinsaveorigin": {
+    "origin": "https://raw.githubusercontent.com/Ploveooo/plove-jinsb-source/main/repo.json",
+    "name": "抖音保存原画",
+    "section": "国产App",
+    "summary": "⚠️实验性，未真机验证，失效请反馈。注入抖音后直接用：点抖音自带「保存视频」，存到相册的就是无水印原画，不用复制地址、不用快捷指令。原理是拦抖音自己的下载请求，把带水印地址（playwm）改成无水印原画地址（play），下载和存相册仍走抖音原生流程。附带关隐形水印、评论区图片/实况照片保存原图、最高画质、尝试解除禁止保存。最高画质与「抖音去水印精简版」重复 hook，二选一。若保存下来仍有水印，说明该版本抖音在后台线程建下载任务，把 jinsb 日志发回来再修。"
+  },
+  "com.plove.iconreplace": {
+    "origin": "https://raw.githubusercontent.com/Ploveooo/plove-jinsb-source/main/repo.json",
+    "name": "长按换图标",
+    "section": "主屏幕",
+    "summary": "实验性，未真机验证。主屏幕长按 App 图标约 0.8 秒，弹出菜单选「从相册替换图标」选图即换；也可先复制图片再选「从剪贴板替换」。图片存 /var/mobile/Documents/PloveIcons/，重注入自动恢复；菜单里可恢复默认。注入 SpringBoard 使用。"
+  },
+  "com.plove.siriisland": {
+    "origin": "https://raw.githubusercontent.com/Ploveooo/plove-jinsb-source/main/repo.json",
+    "name": "Siri灵动岛样式",
+    "section": "灵动岛",
+    "summary": "⚠️实验性，未真机验证，失效请反馈。把 Siri 改成美版原生那种灵动岛半透明样式：唤起 Siri 时灵动岛变成半透明液态玻璃，边缘带彩色光晕，不再是黑药丸。只对 Siri 的灵动岛生效，音乐、通知等其他活动不受影响。透明度、光晕颜色和强度都能调。注入方法：jinsb 里开启本插件并注入 SpringBoard，唤起 Siri 看效果；日志里有「SiriIsland: 已应用」就是识别到了。"
+  },
+  "com.romashkatea.fluidity": {
+    "origin": "https://raw.githubusercontent.com/wsntmnh/jinsb-source-all/main/repo.json",
+    "name": "Fluidity",
+    "section": "Animations",
+    "summary": "SpringBoard app open and close animation speed, live and without a respring. 〔源：Romashka tweaks〕"
+  },
+  "com.tian.roundwindow": {
+    "origin": "https://raw.githubusercontent.com/GZTY959/jinsb-source/main/repo.json",
+    "name": "RoundWindow 小窗圆角",
+    "section": "Window",
+    "summary": "悬浮小窗增强：加大四角圆角，并跟随系统深浅色实时刷新。"
+  },
+  "com.tweakkinn.closelock": {
+    "origin": "https://raw.githubusercontent.com/Tweakkinn/jinsb-Tweaks/main/repo.json",
+    "name": "CloseLock",
+    "section": "Lock Screen",
+    "summary": "iPhone Duo: locks when folded closed, unless an app is in front - the Lock On Close Shortcuts automation, without the automation."
+  },
+  "com.vddhff.espowerlay": {
+    "origin": "https://raw.githubusercontent.com/vddhFf/jinsb-esp-source/main/repo.json",
+    "name": "ESPOverlay",
+    "section": "Overlay",
+    "summary": "Draws ESP boxes in SpringBoard from the local ESPHost HTTP server. v2.2: skeleton uses a bounded UIView line pool (no CAShapeLayer/UIBezierPath), poll rate capped, all coordinates validated."
+  },
   "com.vityaig1.backdrop": {
     "origin": "https://vityaig1.github.io/VityaRepo/repo/repo.json",
     "name": "Backdrop",
     "section": "Gestures",
-    "summary": "Material edge-swipe back gesture: a glass drop with an arrow follows your finger from the screen edge. Works on the Home Screen and, added to an app from the settings screen, inside that app."
+    "summary": "Android-style back gesture for iOS: swipe in from either screen edge, drag the Material 3 Expressive cookie along the edge and let go to go back. Works on the Home Screen and in any app you add from the Backdrop settings screen."
+  },
+  "com.wangwenbo.statusbar.trio": {
+    "origin": "https://raw.githubusercontent.com/genarogeujnic5843-bot/jinsb-source/main/repo.json",
+    "name": "StatusBar Trio",
+    "section": "Status Bar",
+    "summary": "电量、信号、网速三合一显示在状态栏"
+  },
+  "com.wangwenbo.wechat.norecall": {
+    "origin": "https://raw.githubusercontent.com/genarogeujnic5843-bot/jinsb-source/main/repo.json",
+    "name": "WeChat No Recall",
+    "section": "WeChat",
+    "summary": "消息防撤回：拦截微信撤回处理，保留原消息。未经实测。"
+  },
+  "com.yourname.capturetestspoof": {
+    "origin": "https://raw.githubusercontent.com/MRifaau/jinsb_r33/main/repo.json",
+    "name": "Capture Spoof Test",
+    "section": "Testing",
+    "summary": "Spoofs UIScreen.isCaptured for testing"
+  },
+  "io.github.finlayacc.gravitylite": {
+    "origin": "https://raw.githubusercontent.com/FinlayACC/gravity-lite-jinsb/main/repo.json",
+    "name": "Gravity Lite",
+    "section": "Home Screen",
+    "summary": "Native Kachel mit der separaten Gravity-Lite-App. Ohne App „Native Kachel“ ausschalten. Schütteln bewegt Icons und Widgets."
+  },
+  "io.github.flori201.musiksperrbildschirm": {
+    "origin": "https://raw.githubusercontent.com/Flori201/jinsb-tweaks/main/docs/repo.json",
+    "name": "Musik Sperrbildschirm",
+    "section": "",
+    "summary": "Experimentell. Solange Musik läuft, ziehen Polarlichter über den Sperrbildschirm. Dein Hintergrundbild bleibt sichtbar. Steuert die Musik nicht."
+  },
+  "io.github.flori201.musikvollbild": {
+    "origin": "https://raw.githubusercontent.com/Flori201/jinsb-tweaks/main/docs/repo.json",
+    "name": "Musik Vollbild (Test)",
+    "section": "Apps",
+    "summary": "Nur ein Test. Färbt Apple Music lila ein und schreibt den Aufbau des Players ins Protokoll (Klassen und Größen, keine Titel)."
+  },
+  "io.github.flori201.whatsappohneagenten": {
+    "origin": "https://raw.githubusercontent.com/Flori201/jinsb-tweaks/main/docs/repo.json",
+    "name": "WhatsApp ohne Agenten",
+    "section": "Apps",
+    "summary": "Experimentell. Blendet die runden KI Knöpfe unten rechts in der Chatliste aus. Ändert nur die Anzeige, keine Nachrichten."
+  },
+  "io.github.flori201.youtubeliteplus": {
+    "origin": "https://raw.githubusercontent.com/Flori201/jinsb-tweaks/main/docs/repo.json",
+    "name": "YouTube Lite Plus",
+    "section": "Apps",
+    "summary": "Experimentell. Wie YouTube Lite, filtert zusätzlich die Startseite nach YouTubes interner Werbemarkierung."
   },
   "io.github.mattisklein.breitbild": {
     "origin": "https://raw.githubusercontent.com/mattisklein/jinsb-source/main/repo.json",
@@ -754,5 +910,131 @@
     "name": "FiveIconDock",
     "section": "Home Screen",
     "summary": "Five icons in the Dock, and their size. / Fünf Icons im Dock, dazu ihre Größe."
+  },
+  "local.island.stats": {
+    "origin": "https://raw.githubusercontent.com/mem20004/jinsb-repo/main/repo.json",
+    "name": "IslandStats",
+    "section": "System",
+    "summary": "Статистика над Dynamic Island"
+  },
+  "local.lockscreen15": {
+    "origin": "https://repo.ya-ebal.mom/repo.json",
+    "name": "Lock Screen 15",
+    "section": "Lock Screen",
+    "summary": "The lock screen of iOS 15: thin clock with the date below it, big padlock, notifications right under them. For iOS 27. Port of LockScreenRestore (MIT License)."
+  },
+  "local.respring.binds": {
+    "origin": "https://raw.githubusercontent.com/mem20004/jinsb-repo/main/repo.json",
+    "name": "Respring Binds",
+    "section": "System",
+    "summary": "Respring по комбинациям кнопок"
+  },
+  "vcam.dana": {
+    "origin": "https://g4nbi.github.io/vcam-lite/repo.json",
+    "name": "VCam · DANA",
+    "section": "Apps",
+    "summary": "Kamera memakai media dari galeri: feed kamera (AVCaptureVideoDataOutput) diganti video pilihan, rekaman video (AVCaptureMovieFileOutput) diganti file galeri, dan kamera sistem (UIImagePickerController) dialihkan ke galeri."
+  },
+  "vcam.discord": {
+    "origin": "https://g4nbi.github.io/vcam-lite/repo.json",
+    "name": "VCam · Discord",
+    "section": "Apps",
+    "summary": "Kamera memakai media dari galeri: feed kamera (AVCaptureVideoDataOutput) diganti video pilihan, rekaman video (AVCaptureMovieFileOutput) diganti file galeri, dan kamera sistem (UIImagePickerController) dialihkan ke galeri."
+  },
+  "vcam.facebook": {
+    "origin": "https://g4nbi.github.io/vcam-lite/repo.json",
+    "name": "VCam · Facebook",
+    "section": "Apps",
+    "summary": "Kamera memakai media dari galeri: feed kamera (AVCaptureVideoDataOutput) diganti video pilihan, rekaman video (AVCaptureMovieFileOutput) diganti file galeri, dan kamera sistem (UIImagePickerController) dialihkan ke galeri."
+  },
+  "vcam.gojek": {
+    "origin": "https://g4nbi.github.io/vcam-lite/repo.json",
+    "name": "VCam · Gojek",
+    "section": "Apps",
+    "summary": "Kamera memakai media dari galeri: feed kamera (AVCaptureVideoDataOutput) diganti video pilihan, rekaman video (AVCaptureMovieFileOutput) diganti file galeri, dan kamera sistem (UIImagePickerController) dialihkan ke galeri."
+  },
+  "vcam.grab": {
+    "origin": "https://g4nbi.github.io/vcam-lite/repo.json",
+    "name": "VCam · Grab",
+    "section": "Apps",
+    "summary": "Kamera memakai media dari galeri: feed kamera (AVCaptureVideoDataOutput) diganti video pilihan, rekaman video (AVCaptureMovieFileOutput) diganti file galeri, dan kamera sistem (UIImagePickerController) dialihkan ke galeri."
+  },
+  "vcam.instagram": {
+    "origin": "https://g4nbi.github.io/vcam-lite/repo.json",
+    "name": "VCam · Instagram",
+    "section": "Apps",
+    "summary": "Kamera memakai media dari galeri: feed kamera (AVCaptureVideoDataOutput) diganti video pilihan, rekaman video (AVCaptureMovieFileOutput) diganti file galeri, dan kamera sistem (UIImagePickerController) dialihkan ke galeri."
+  },
+  "vcam.line": {
+    "origin": "https://g4nbi.github.io/vcam-lite/repo.json",
+    "name": "VCam · LINE",
+    "section": "Apps",
+    "summary": "Kamera memakai media dari galeri: feed kamera (AVCaptureVideoDataOutput) diganti video pilihan, rekaman video (AVCaptureMovieFileOutput) diganti file galeri, dan kamera sistem (UIImagePickerController) dialihkan ke galeri."
+  },
+  "vcam.messenger": {
+    "origin": "https://g4nbi.github.io/vcam-lite/repo.json",
+    "name": "VCam · Messenger",
+    "section": "Apps",
+    "summary": "Kamera memakai media dari galeri: feed kamera (AVCaptureVideoDataOutput) diganti video pilihan, rekaman video (AVCaptureMovieFileOutput) diganti file galeri, dan kamera sistem (UIImagePickerController) dialihkan ke galeri."
+  },
+  "vcam.microsoft-teams": {
+    "origin": "https://g4nbi.github.io/vcam-lite/repo.json",
+    "name": "VCam · Microsoft Teams",
+    "section": "Apps",
+    "summary": "Kamera memakai media dari galeri: feed kamera (AVCaptureVideoDataOutput) diganti video pilihan, rekaman video (AVCaptureMovieFileOutput) diganti file galeri, dan kamera sistem (UIImagePickerController) dialihkan ke galeri."
+  },
+  "vcam.ovo": {
+    "origin": "https://g4nbi.github.io/vcam-lite/repo.json",
+    "name": "VCam · OVO",
+    "section": "Apps",
+    "summary": "Kamera memakai media dari galeri: feed kamera (AVCaptureVideoDataOutput) diganti video pilihan, rekaman video (AVCaptureMovieFileOutput) diganti file galeri, dan kamera sistem (UIImagePickerController) dialihkan ke galeri."
+  },
+  "vcam.snapchat": {
+    "origin": "https://g4nbi.github.io/vcam-lite/repo.json",
+    "name": "VCam · Snapchat",
+    "section": "Apps",
+    "summary": "Kamera memakai media dari galeri: feed kamera (AVCaptureVideoDataOutput) diganti video pilihan, rekaman video (AVCaptureMovieFileOutput) diganti file galeri, dan kamera sistem (UIImagePickerController) dialihkan ke galeri."
+  },
+  "vcam.telegram": {
+    "origin": "https://g4nbi.github.io/vcam-lite/repo.json",
+    "name": "VCam · Telegram",
+    "section": "Apps",
+    "summary": "Kamera memakai media dari galeri: feed kamera (AVCaptureVideoDataOutput) diganti video pilihan, rekaman video (AVCaptureMovieFileOutput) diganti file galeri, dan kamera sistem (UIImagePickerController) dialihkan ke galeri."
+  },
+  "vcam.tiktok": {
+    "origin": "https://g4nbi.github.io/vcam-lite/repo.json",
+    "name": "VCam · TikTok",
+    "section": "Apps",
+    "summary": "Kamera memakai media dari galeri: feed kamera (AVCaptureVideoDataOutput) diganti video pilihan, rekaman video (AVCaptureMovieFileOutput) diganti file galeri, dan kamera sistem (UIImagePickerController) dialihkan ke galeri."
+  },
+  "vcam.tokopedia": {
+    "origin": "https://g4nbi.github.io/vcam-lite/repo.json",
+    "name": "VCam · Tokopedia",
+    "section": "Apps",
+    "summary": "Kamera memakai media dari galeri: feed kamera (AVCaptureVideoDataOutput) diganti video pilihan, rekaman video (AVCaptureMovieFileOutput) diganti file galeri, dan kamera sistem (UIImagePickerController) dialihkan ke galeri."
+  },
+  "vcam.whatsapp": {
+    "origin": "https://g4nbi.github.io/vcam-lite/repo.json",
+    "name": "VCam · WhatsApp",
+    "section": "Apps",
+    "summary": "Kamera memakai media dari galeri: feed kamera (AVCaptureVideoDataOutput) diganti video pilihan, rekaman video (AVCaptureMovieFileOutput) diganti file galeri, dan kamera sistem (UIImagePickerController) dialihkan ke galeri."
+  },
+  "vcam.x": {
+    "origin": "https://g4nbi.github.io/vcam-lite/repo.json",
+    "name": "VCam · X",
+    "section": "Apps",
+    "summary": "Kamera memakai media dari galeri: feed kamera (AVCaptureVideoDataOutput) diganti video pilihan, rekaman video (AVCaptureMovieFileOutput) diganti file galeri, dan kamera sistem (UIImagePickerController) dialihkan ke galeri."
+  },
+  "vcam.youtube": {
+    "origin": "https://g4nbi.github.io/vcam-lite/repo.json",
+    "name": "VCam · YouTube",
+    "section": "Apps",
+    "summary": "Kamera memakai media dari galeri: feed kamera (AVCaptureVideoDataOutput) diganti video pilihan, rekaman video (AVCaptureMovieFileOutput) diganti file galeri, dan kamera sistem (UIImagePickerController) dialihkan ke galeri."
+  },
+  "vcam.zoom": {
+    "origin": "https://g4nbi.github.io/vcam-lite/repo.json",
+    "name": "VCam · Zoom",
+    "section": "Apps",
+    "summary": "Kamera memakai media dari galeri: feed kamera (AVCaptureVideoDataOutput) diganti video pilihan, rekaman video (AVCaptureMovieFileOutput) diganti file galeri, dan kamera sistem (UIImagePickerController) dialihkan ke galeri."
   }
 }
