@@ -78,3 +78,18 @@ class Tests(unittest.TestCase):
         self.assertIn('2 ähnliche Varianten',rows[0]['description'])
         self.assertIn('Jane',rows[0]['description'])
         self.assertGreater(sync.ver('1.10'),sync.ver('1.9'))
+    def test_removed_id_cannot_be_taken_over_by_a_mirror(self):
+        with patch.object(sync,'download',return_value=BODY),patch.object(sync,'manifest',return_value=[P]):
+            first=sync.entry(A,P,None)
+            rows,_,_=sync.build([B],D,[],True,{first['id']:first})
+            self.assertFalse(rows)
+            rows,_,_=sync.build([A],D,[],True,{first['id']:first})
+            self.assertEqual(len(rows),1)
+    def test_misleading_name(self):
+        rows=[dict(P,id=i,name='Drift') for i in ['com.houdini27.drift','io.github.justaiden9.drift']]
+        sync.describe(rows,{rows[0]['id']:'Bewegt das Dock.',rows[1]['id']:'Animiert das Hintergrundbild.'})
+        self.assertNotIn('ähnliche',rows[0]['description'])
+        self.assertNotIn('ähnliche',rows[1]['description'])
+    def test_exclusions_for_maintainers(self):
+        manifest=sync.load('de.json',{})
+        self.assertEqual(sync.load('excluded.json',[]),sorted(k for k,v in manifest.items() if v=='SKIP'))

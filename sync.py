@@ -70,7 +70,7 @@ def address(s):
     return 'mattisklein/jinsb-atlas/' not in path.lower() and 'mattisklein.github.io/jinsb-atlas/' not in s.lower()
 
 def resolve(feed, path):
-    if not isinstance(path,str) or not path or path.startswith('//'): return ''
+    if not isinstance(path,str) or not path or len(path)>750 or path.startswith('//'): return ''
     try: dest=url.urljoin(feed,path)
     except ValueError: return ''
     return dest if address(dest) else ''
@@ -112,6 +112,11 @@ def topic(p):
     i=p['id'].lower()
     if 'snowboard.jinsb' in i: return ''
     terms=[i.rsplit('.',1)[-1],p['name'].lower()]
+    if i in {'com.jbjfnb666.batterybuddy','com.houdini27.drift','io.github.justaiden9.drift'}: return i
+    if i in {'com.skylo.batterybuddy','com.port.batteryface'}: return 'Akku-Gesicht'
+    if 'glassisland' in i: return 'Island-Glas'
+    if 'doubletaplock' in i: return 'Doppeltipp zum Sperren'
+    if 'paddock' in i: return 'Schwebendes Dock'
     if 'popoutbezel' in i: return 'PopoutBezel'
     if 'appdata' in i: return 'AppData'
     if 'mattisklein.seconds' in i: return 'Sekundenanzeige'
@@ -145,6 +150,7 @@ def entry(feed,p,old):
     sha=hashlib.sha256(raw).hexdigest()
     if h and h!=sha: return None
     package=parse(raw)
+    if 'origin' in package:return None
     if not isinstance(package.get('script'),str) or not package['script'].strip(): return None
     if package.get('id',i)!=i or clean(package.get('version',v))!=v: return None
     if 'source' in package and package['source']!=feed:return None
@@ -167,8 +173,9 @@ def describe(rows,de):
     grouped=collections.defaultdict(list)
     counts=collections.Counter(de[p['id']] for p in rows)
     for p in rows:
-        key=topic(p) or ''.join(c for c in p['name'].lower() if c.isalnum())
-        if not topic(p) and counts[de[p['id']]]>1:key=de[p['id']]
+        category=topic(p)
+        key=category or ''.join(c for c in p['name'].lower() if c.isalnum())
+        if not category and counts[de[p['id']]]>1:key=de[p['id']]
         if key:
             target=p.get('app','') if key!='AppData' else ''
             grouped[(key,target)].append(p)
@@ -193,9 +200,10 @@ def describe(rows,de):
             info='Eine ähnliche Variante' if len(rest)==1 else f'{len(rest)} ähnliche Varianten'
             p['description']+=' '+info+(' wie ' if len(rest)>2 else ' · ')+' und '.join(examples)+'.'
 
-def build(feeds,de,previous,complete):
+def build(feeds,de,previous,complete,retired=None):
     # Refresh the pinned providers first. A failed request never elects a new provider.
     old={p['id']:p for p in previous}
+    retired=retired or {}
     pins={p['origin'] for p in previous}
     selected=[u for u in feeds if complete or u in pins]
     candidates=collections.defaultdict(list)
@@ -209,6 +217,7 @@ def build(feeds,de,previous,complete):
                 continue
             for p in ps:
                 i=clean(p['id'])
+                if i in retired and feed!=retired[i]['origin']:continue
                 if i in old and feed==old[i]['origin'] and not resolve(feed,p.get('file')):
                     unreadable.add(feed)
                     continue
@@ -228,6 +237,11 @@ def build(feeds,de,previous,complete):
             options.sort(key=lambda t:(t[0]==first,ver(clean(t[1].get('version')))),reverse=True)
             for u,p in options:
                 result=entry(u,p,prev)
+                if result and i in retired:
+                    last=retired[i]
+                    if any(last.get(k)!=result.get(k) for k in ('app','only')):continue
+                    if ver(result['version'])<ver(last['version']):continue
+                    if ver(result['version'])==ver(last['version']) and last['sha256']!=result['sha256']:continue
                 if result:return result
             return prev
         rows=[p for p in pool.map(pick,sorted(candidates)) if p]
@@ -273,7 +287,7 @@ def run(full=False):
     feeds=list(dict.fromkeys(u for u in initial if address(u) and u.endswith('.json')))
     de=load('de.json',{})
     for i,s in intake.get('de',{}).items():
-        if i not in de and ID.fullmatch(i) and isinstance(s,str) and 2<len(s)<=300:
+        if i not in de and ID.fullmatch(i) and isinstance(s,str) and 2<len(clean(s,301))<=300:
             de[i]=clean(s,300)
     old=load('repo.json',{}).get('packages',[])
     full=full or not old
@@ -281,18 +295,28 @@ def run(full=False):
         from discover import search
         candidates=search(feeds)
         feeds.extend(candidates)
-    rows,pending,failed=build(feeds,de,old,full)
+    log=load('history.json',None)
+    retired=(log or {}).get('retired',{})
+    rows,pending,failed=build(feeds,de,old,full,retired)
     if not rows:raise RuntimeError('Empty catalog')
     providers={p['origin'] for p in rows}
     catalog=dict(name='Atlas · JinSB',description=f'{len(rows)} Tweaks aus {len(providers)} Quellen · Deutsche Beschreibungen und Originaldownloads. Fremde Skripte wurden nicht ausgeführt oder auf Sicherheit geprüft.',icon='icons/atlas.png',packages=rows)
     now=dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds')
     save('repo.json',catalog,True)
-    save('history.json',additions(load('history.json',None),rows,now))
+    log=additions(log,rows,now)
+    ids={p['id'] for p in rows}
+    for p in old:
+        if p['id'] not in ids:
+            retired[p['id']]={k:p[k] for k in ('origin','version','sha256','app','only') if k in p}
+    if retired:
+        log['retired']={i:v for i,v in retired.items() if i not in ids}
+    save('history.json',log)
+    queue=load('pending.json',{})
+    queue={k:v for k,v in queue.items() if k not in de and
+           (v['origin'] in failed or (not full and v['origin'] not in {p['origin'] for p in old}))}
+    queue.update(pending)
+    save('pending.json',dict(sorted(queue.items())))
     if full:
-        queue=load('pending.json',{})
-        queue={k:v for k,v in queue.items() if v['origin'] in failed and k not in de}
-        queue.update(pending)
-        save('pending.json',dict(sorted(queue.items())))
         added=[u for u in feeds if u not in initial and u not in failed and any(x['origin']==u for x in rows+list(queue.values()))]
         if added:
             with Path('sources.txt').open('a',encoding='utf-8') as f:f.write(''.join(u+'\n' for u in added))

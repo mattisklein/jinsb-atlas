@@ -1,9 +1,6 @@
 {
-  "sources": [
-    "https://jqjunqi.github.io/jinsb-source/repo.json"
-  ],
+  "sources": [],
   "de": {
-    "com.jq.wechatstep": "Erweitert WeChat um Schrittzählerfunktionen sowie das Weiterleiten von Moments-Beiträgen und Sprachnachrichten.",
     "com.fluxxis.lineageqs": "Bietet ein Android-ähnliches Kontrollzentrum mit wählbarer Akzentfarbe und schaltet die bereits für das Internet ausgewählte SIM oder eSIM für mobile Daten um, ohne das Panel zu schließen."
   }
 }
