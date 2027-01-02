@@ -134,7 +134,9 @@
     "local.fiveicondock": "Erweitert das Dock auf fünf Symbole und passt deren Größe an.",
     "local.island.stats": "Zeigt Statistiken oberhalb der Dynamic Island an.",
     "local.lockscreen15": "Stellt das Erscheinungsbild des iOS-15-Sperrbildschirms mit schmaler Uhr, Datum, Schloss und Mitteilungen nach.",
-    "local.respring.binds": "Löst einen Respring über festgelegte Tastenkombinationen aus."
+    "local.respring.binds": "Löst einen Respring über festgelegte Tastenkombinationen aus.",
+    "com.diditweaks.reduceblur": "Reduziert Unschärfeeffekte in SpringBoard.",
+    "com.diditweaks.reducetransparency": "Reduziert Transparenzeffekte in SpringBoard."
   },
   "english": {
     "com.diditweaks.alarmalpha": [
@@ -667,6 +669,14 @@
     ],
     "local.respring.binds": [
       "Respring Binds",
+      "System"
+    ],
+    "com.diditweaks.reduceblur": [
+      "ReduceBlur",
+      "System"
+    ],
+    "com.diditweaks.reducetransparency": [
+      "ReduceTransparency",
       "System"
     ]
   }
